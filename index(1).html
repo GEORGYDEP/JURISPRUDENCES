@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thémis — Droit Social Belge</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#0a0a12;--bg2:#12121f;--bg3:#1a1a2e;
+  --card:#16162a;--card2:#1e1e36;
+  --gold:#d4a547;--gold2:#f0c75e;--gold-dim:rgba(212,165,71,0.15);
+  --marble:#e8e0d0;--marble2:#c9bfad;
+  --accent:#22d68a;--orange:#ff8a3d;
+  --text:#e8e0d0;--text2:#9a9080;--text3:#6a6050;
+  --border:#2a2a3e;--radius:14px;
+  --red:#e04050;--green:#22d68a;
+}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;overflow-x:hidden;
+  background-image:
+    radial-gradient(ellipse at 20% 0%,rgba(212,165,71,0.04) 0%,transparent 50%),
+    radial-gradient(ellipse at 80% 100%,rgba(34,214,138,0.03) 0%,transparent 50%);
+}
+
+/* ===== GREEK DECORATIONS ===== */
+.greek-border{
+  border-top:3px solid var(--gold-dim);
+  border-bottom:3px solid var(--gold-dim);
+  position:relative;
+}
+.greek-border::before,.greek-border::after{
+  content:'';position:absolute;left:0;right:0;height:1px;
+  background:repeating-linear-gradient(90deg,var(--gold) 0,var(--gold) 8px,transparent 8px,transparent 12px,var(--gold) 12px,var(--gold) 16px,transparent 16px,transparent 24px);
+  opacity:0.3;
+}
+.greek-border::before{top:5px;}
+.greek-border::after{bottom:5px;}
+.meander{
+  height:16px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16' viewBox='0 0 40 16'%3E%3Cpath d='M0 8h8v-8h8v8h-4v4h-4v4h-8v-8zM16 8h8v-8h8v8h-4v4h-4v4h-8v-8z' fill='none' stroke='%23d4a547' stroke-width='0.5' opacity='0.3'/%3E%3C/svg%3E") repeat-x;
+}
+.column-left,.column-right{
+  position:fixed;top:0;bottom:0;width:40px;
+  background:repeating-linear-gradient(180deg,rgba(212,165,71,0.02) 0,rgba(212,165,71,0.02) 20px,transparent 20px,transparent 24px);
+  z-index:0;
+}
+.column-left{left:0;border-right:1px solid rgba(212,165,71,0.08);}
+.column-right{right:0;border-left:1px solid rgba(212,165,71,0.08);}
+
+/* ===== HEADER ===== */
+.app-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(10,10,18,0.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(212,165,71,0.15);
+  padding:12px 20px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.app-title{
+  font-family:'Cinzel',serif;font-weight:800;
+  font-size:1.1rem;color:var(--gold);
+  letter-spacing:2px;text-transform:uppercase;
+}
+.app-subtitle{font-size:0.72rem;color:var(--text2);letter-spacing:1px;}
+#globalTimer{
+  font-family:'Space Mono',monospace;font-size:0.82rem;
+  color:var(--text2);display:none;
+  background:rgba(212,165,71,0.08);padding:4px 10px;border-radius:8px;
+  border:1px solid rgba(212,165,71,0.15);
+}
+
+/* ===== NAVIGATION ===== */
+.nav-bar{
+  display:flex;gap:6px;padding:12px 16px;justify-content:center;
+  flex-wrap:wrap;background:rgba(18,18,31,0.6);
+  border-bottom:1px solid var(--border);
+}
+.nav-dot{
+  width:36px;height:36px;border-radius:50%;
+  border:2px solid var(--border);background:var(--bg2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cinzel',serif;font-weight:700;font-size:0.7rem;
+  color:var(--text2);cursor:pointer;
+  transition:all 0.3s;position:relative;
+}
+.nav-dot:hover:not(.locked){border-color:var(--gold);color:var(--gold);transform:scale(1.1);}
+.nav-dot.active{border-color:var(--gold);color:var(--gold);background:var(--gold-dim);box-shadow:0 0 12px rgba(212,165,71,0.3);}
+.nav-dot.completed{border-color:var(--green);color:var(--green);background:rgba(34,214,138,0.1);}
+.nav-dot.completed::after{content:'✓';position:absolute;font-size:0.55rem;bottom:-2px;right:-2px;background:var(--green);color:var(--bg);border-radius:50%;width:14px;height:14px;display:flex;align-items:center;justify-content:center;}
+.nav-dot.locked{opacity:0.3;cursor:not-allowed;}
+
+/* ===== SCREENS ===== */
+.screen{display:none;padding:24px 16px 100px;max-width:800px;margin:0 auto;position:relative;z-index:1;}
+.screen.active{display:block;animation:fadeUp 0.5s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* ===== CARDS ===== */
+.lesson-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:28px 24px;margin-bottom:20px;position:relative;overflow:hidden;
+}
+.lesson-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));
+}
+.lesson-card h2{
+  font-family:'Cinzel',serif;font-weight:700;font-size:1.4rem;
+  color:var(--gold);margin-bottom:16px;line-height:1.3;
+}
+.lesson-card h3{
+  font-family:'Cinzel',serif;font-weight:600;font-size:1.1rem;
+  color:var(--gold2);margin:20px 0 10px;
+}
+.lesson-card p{
+  font-size:1.05rem;line-height:1.7;margin-bottom:12px;color:var(--marble);
+}
+.lesson-card .highlight{
+  background:var(--gold-dim);border-left:3px solid var(--gold);
+  padding:12px 16px;border-radius:0 var(--radius) var(--radius) 0;
+  margin:16px 0;font-style:italic;
+}
+.lesson-card .example{
+  background:rgba(34,214,138,0.06);border:1px solid rgba(34,214,138,0.15);
+  border-radius:var(--radius);padding:16px;margin:16px 0;
+}
+.lesson-card .example-title{
+  font-family:'Cinzel',serif;font-weight:600;color:var(--green);
+  font-size:0.9rem;margin-bottom:8px;letter-spacing:1px;
+}
+.lesson-card .warn{
+  background:rgba(224,64,80,0.08);border:1px solid rgba(224,64,80,0.2);
+  border-radius:var(--radius);padding:14px;margin:14px 0;
+}
+.lesson-card .warn-title{
+  font-family:'Cinzel',serif;font-weight:600;color:var(--red);
+  font-size:0.85rem;margin-bottom:6px;
+}
+.emoji-icon{font-size:2rem;text-align:center;margin-bottom:12px;}
+.key-concept{
+  display:inline-block;background:var(--gold-dim);
+  color:var(--gold);padding:2px 8px;border-radius:6px;
+  font-weight:600;font-size:0.95rem;
+}
+
+/* ===== QUIZ / ACTIVITIES ===== */
+.quiz-container{margin-top:20px;}
+.quiz-question{
+  font-family:'Cinzel',serif;font-size:1.1rem;font-weight:600;
+  color:var(--gold);margin-bottom:16px;line-height:1.4;
+}
+.quiz-option{
+  display:block;width:100%;text-align:left;
+  padding:14px 18px;margin-bottom:10px;
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:var(--radius);color:var(--marble);
+  font-size:1rem;font-family:inherit;cursor:pointer;
+  transition:all 0.25s;line-height:1.5;
+}
+.quiz-option:hover:not(.disabled){border-color:var(--gold);background:var(--gold-dim);}
+.quiz-option.correct{border-color:var(--green);background:rgba(34,214,138,0.12);color:var(--green);}
+.quiz-option.wrong{border-color:var(--red);background:rgba(224,64,80,0.1);color:var(--red);}
+.quiz-option.disabled{cursor:default;opacity:0.7;}
+.quiz-feedback{
+  padding:14px;border-radius:var(--radius);margin-top:12px;
+  font-size:0.95rem;line-height:1.5;display:none;
+}
+.quiz-feedback.show{display:block;animation:fadeUp 0.3s;}
+.quiz-feedback.correct{background:rgba(34,214,138,0.1);border:1px solid rgba(34,214,138,0.2);color:var(--green);}
+.quiz-feedback.wrong{background:rgba(224,64,80,0.08);border:1px solid rgba(224,64,80,0.2);color:var(--red);}
+
+/* ===== DRAG & DROP ===== */
+.drag-zone{
+  min-height:60px;border:2px dashed var(--border);border-radius:var(--radius);
+  padding:12px;margin:8px 0;transition:all 0.3s;
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+}
+.drag-zone.over{border-color:var(--gold);background:var(--gold-dim);}
+.drag-item{
+  padding:8px 14px;background:var(--card2);border:1px solid var(--border);
+  border-radius:10px;cursor:grab;font-size:0.9rem;
+  transition:all 0.2s;user-select:none;
+  touch-action:none;
+}
+.drag-item:active{cursor:grabbing;transform:scale(1.05);}
+.drag-item.placed{background:rgba(34,214,138,0.1);border-color:var(--green);color:var(--green);}
+.drag-item.wrong-place{background:rgba(224,64,80,0.1);border-color:var(--red);color:var(--red);}
+.drag-label{
+  font-family:'Cinzel',serif;font-size:0.8rem;color:var(--text2);
+  margin-bottom:4px;font-weight:600;letter-spacing:1px;
+}
+
+/* ===== MATCH ACTIVITY ===== */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0;}
+.match-item{
+  padding:12px;background:var(--card2);border:2px solid var(--border);
+  border-radius:var(--radius);cursor:pointer;text-align:center;
+  font-size:0.9rem;transition:all 0.3s;line-height:1.4;
+}
+.match-item.selected{border-color:var(--gold);background:var(--gold-dim);color:var(--gold);}
+.match-item.matched{border-color:var(--green);background:rgba(34,214,138,0.1);color:var(--green);cursor:default;}
+.match-item.wrong-match{border-color:var(--red);background:rgba(224,64,80,0.1);animation:shake 0.4s;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
+
+/* ===== COMPARISON TABLE ===== */
+.compare-table{
+  width:100%;border-collapse:separate;border-spacing:0;
+  border-radius:var(--radius);overflow:hidden;margin:16px 0;
+  font-size:0.88rem;
+}
+.compare-table th{
+  background:var(--gold-dim);color:var(--gold);
+  font-family:'Cinzel',serif;font-weight:600;
+  padding:12px;text-align:left;letter-spacing:1px;
+  border-bottom:2px solid var(--gold);font-size:0.8rem;
+}
+.compare-table td{
+  padding:10px 12px;border-bottom:1px solid var(--border);
+  background:var(--card);
+}
+.compare-table tr:last-child td{border-bottom:none;}
+
+/* ===== SCORE DISPLAY ===== */
+.score-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--gold-dim);border:1px solid rgba(212,165,71,0.3);
+  padding:6px 14px;border-radius:20px;
+  font-family:'Cinzel',serif;font-weight:700;
+  color:var(--gold);font-size:0.85rem;
+}
+.level-complete-card{
+  text-align:center;padding:32px;
+  background:linear-gradient(135deg,rgba(212,165,71,0.08),rgba(34,214,138,0.06));
+  border:1px solid rgba(212,165,71,0.2);border-radius:var(--radius);
+  margin:20px 0;
+}
+.level-complete-card h2{
+  font-family:'Cinzel',serif;color:var(--gold);
+  font-size:1.5rem;margin:12px 0;
+}
+.btn-next{
+  display:inline-block;padding:12px 28px;
+  background:var(--gold);color:var(--bg);
+  font-family:'Cinzel',serif;font-weight:700;font-size:0.95rem;
+  border:none;border-radius:var(--radius);cursor:pointer;
+  transition:all 0.3s;letter-spacing:1px;margin-top:16px;
+}
+.btn-next:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 4px 20px rgba(212,165,71,0.3);}
+.btn-secondary{
+  display:inline-block;padding:10px 24px;
+  background:transparent;color:var(--gold);
+  border:1px solid var(--gold);
+  font-family:'Cinzel',serif;font-weight:600;font-size:0.88rem;
+  border-radius:var(--radius);cursor:pointer;
+  transition:all 0.3s;margin:8px;
+}
+.btn-secondary:hover{background:var(--gold-dim);}
+
+/* ===== WELCOME SCREEN ===== */
+.hero{text-align:center;padding:40px 20px;}
+.hero-icon{font-size:4rem;margin-bottom:16px;filter:drop-shadow(0 0 20px rgba(212,165,71,0.3));}
+.hero h1{
+  font-family:'Cinzel',serif;font-weight:900;
+  font-size:2rem;color:var(--gold);
+  letter-spacing:3px;line-height:1.2;margin-bottom:8px;
+}
+.hero .subtitle{
+  font-size:1.1rem;color:var(--text2);
+  font-style:italic;margin-bottom:24px;
+}
+.hero .student-info{
+  font-size:0.9rem;color:var(--gold2);
+  margin-bottom:20px;
+}
+.level-list{display:flex;flex-direction:column;gap:12px;margin:24px 0;}
+.level-item{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 18px;background:var(--card);
+  border:1px solid var(--border);border-radius:var(--radius);
+  cursor:pointer;transition:all 0.3s;
+}
+.level-item:hover:not(.locked-level){border-color:var(--gold);transform:translateX(4px);}
+.level-item.locked-level{opacity:0.4;cursor:not-allowed;}
+.level-item.completed-level{border-color:var(--green);background:rgba(34,214,138,0.05);}
+.level-num{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--gold-dim);border:2px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cinzel',serif;font-weight:800;color:var(--gold);
+  font-size:0.9rem;flex-shrink:0;
+}
+.level-item.completed-level .level-num{background:rgba(34,214,138,0.15);border-color:var(--green);color:var(--green);}
+.level-item.locked-level .level-num{border-color:var(--text3);color:var(--text3);}
+.level-title{font-weight:600;font-size:0.95rem;line-height:1.3;}
+.level-status{margin-left:auto;font-size:0.8rem;color:var(--text3);flex-shrink:0;}
+
+/* ===== PROGRESS ===== */
+.progress-bar-container{
+  margin:16px 0;background:var(--bg3);
+  border-radius:10px;height:8px;overflow:hidden;
+}
+.progress-bar-fill{
+  height:100%;border-radius:10px;
+  background:linear-gradient(90deg,var(--gold),var(--gold2));
+  transition:width 0.6s ease;
+}
+.progress-text{
+  text-align:center;font-family:'Space Mono',monospace;
+  font-size:0.78rem;color:var(--text2);margin-top:4px;
+}
+
+/* ===== FINAL SCREEN ===== */
+.final-screen{text-align:center;padding:40px 20px;}
+.final-laurel{font-size:5rem;margin-bottom:12px;}
+.final-score{
+  font-family:'Cinzel',serif;font-size:2.5rem;font-weight:900;
+  color:var(--gold);margin:12px 0;
+}
+.final-detail{color:var(--text2);font-size:1rem;margin-bottom:8px;}
+.stars{font-size:2rem;margin:16px 0;letter-spacing:8px;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px){
+  .column-left,.column-right{display:none;}
+  .hero h1{font-size:1.5rem;}
+  .lesson-card h2{font-size:1.2rem;}
+  .match-grid{grid-template-columns:1fr;}
+  .compare-table{font-size:0.8rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="column-left"></div>
+<div class="column-right"></div>
+
+<!-- HEADER -->
+<header class="app-header">
+  <div>
+    <div class="app-title">⚖️ Thémis</div>
+    <div class="app-subtitle">Droit Social Belge</div>
+  </div>
+  <span id="globalTimer">⏱️ 00:00</span>
+</header>
+
+<!-- NAV -->
+<nav class="nav-bar" id="navBar"></nav>
+<div class="meander"></div>
+
+<!-- =============================== -->
+<!-- SCREEN 0: ACCUEIL -->
+<!-- =============================== -->
+<div class="screen active" id="screen0">
+<div class="hero">
+  <div class="hero-icon">⚖️</div>
+  <h1>Thémis</h1>
+  <p class="subtitle">Le temple du Droit Social Belge</p>
+  <div class="student-info" id="studentInfo"></div>
+
+  <div class="progress-bar-container">
+    <div class="progress-bar-fill" id="globalProgress" style="width:0%"></div>
+  </div>
+  <div class="progress-text" id="globalProgressText">0 / 3 niveaux complétés</div>
+
+  <div class="level-list" id="levelList"></div>
+
+  <div style="display:flex;gap:10px;justify-content:center;margin-top:20px;">
+    <button onclick="openLB('app')" style="padding:10px 20px;border-radius:10px;border:1px solid var(--accent);background:transparent;color:var(--accent);font-weight:700;cursor:pointer;font-family:'Cinzel',serif;font-size:0.85rem;">🏆 Classement</button>
+    <button onclick="openLB('global')" style="padding:10px 20px;border-radius:10px;border:1px solid var(--orange);background:transparent;color:var(--orange);font-weight:700;cursor:pointer;font-family:'Cinzel',serif;font-size:0.85rem;">🌍 Général</button>
+  </div>
+</div>
+</div>
+
+<!-- =============================== -->
+<!-- SCREEN 1: NIVEAU 1 — JURISPRUDENCE (Leçon) -->
+<!-- =============================== -->
+<div class="screen" id="screen1">
+<div class="lesson-card">
+  <div class="emoji-icon">📜</div>
+  <h2>Niveau I — La Jurisprudence</h2>
+  <div class="meander" style="margin-bottom:20px;"></div>
+
+  <h3>🏛️ Qu'est-ce que la jurisprudence ?</h3>
+  <p>La <span class="key-concept">jurisprudence</span> est l'ensemble des décisions rendues par les tribunaux sur des cas concrets. Elle représente la manière dont les lois sont interprétées et appliquées dans des situations réelles.</p>
+
+  <p>Chaque fois qu'un juge rend une décision, celle-ci peut servir de <strong>référence</strong> pour des affaires similaires à l'avenir. La jurisprudence aide donc à comprendre comment la loi évolue avec le temps.</p>
+
+  <div class="highlight">
+    <strong>🇧🇪 Spécificité belge :</strong> En Belgique, la jurisprudence n'a <strong>pas de force obligatoire</strong> (sauf les arrêts de la Cour constitutionnelle qui annulent une norme). Un juge n'est jamais tenu de suivre la décision d'un autre tribunal. Cependant, les décisions des juridictions supérieures (Cour de cassation, Cours du travail) ont une <em>forte influence</em> en pratique.
+  </div>
+
+  <h3>⚖️ Exemple concret : le licenciement pour motif grave</h3>
+  <p>La loi (article 35 de la loi du 3 juillet 1978) permet à un employeur de licencier un travailleur sans préavis ni indemnité pour <span class="key-concept">motif grave</span>, défini comme toute faute qui rend <em>immédiatement et définitivement impossible</em> toute collaboration professionnelle.</p>
+
+  <p>Mais la loi ne donne <strong>aucune liste</strong> de ce qui constitue un motif grave. C'est la jurisprudence qui, au fil des décisions, a clarifié cette notion.</p>
+
+  <div class="example">
+    <div class="example-title">📋 Cas n°1 — L'infirmière maintenue en poste</div>
+    <p>Un employeur licencie une infirmière pour motif grave suite à une faute. Pourtant, il la maintient au travail après l'envoi de la lettre de licenciement. La Cour du travail juge que, puisqu'il l'a laissée terminer son service, la collaboration restait encore possible. <strong>Le licenciement est déclaré irrégulier.</strong></p>
+  </div>
+
+  <div class="example">
+    <div class="example-title">📋 Cas n°2 — Le travailleur stressé (Bruxelles, 2022)</div>
+    <p>Un travailleur a un comportement inapproprié envers des interlocuteurs. Le juge reconnaît la faute grave, mais estime que le stress lié aux délais devait être pris en compte. L'employeur avait d'autres options que le licenciement immédiat. <strong>Le motif grave n'est pas retenu.</strong></p>
+  </div>
+
+  <div class="warn">
+    <div class="warn-title">⚠️ À retenir</div>
+    <p>Une faute grave ne constitue <strong>pas automatiquement</strong> un motif grave justifiant un licenciement immédiat. Le juge apprécie au cas par cas, en tenant compte de <em>toutes les circonstances</em>.</p>
+  </div>
+
+  <div style="text-align:center;margin-top:24px;">
+    <button class="btn-next" onclick="goToExercise(2)">Passer aux épreuves ➜</button>
+  </div>
+</div>
+</div>
+
+<!-- =============================== -->
+<!-- SCREEN 2: NIVEAU 1 — QUIZ JURISPRUDENCE -->
+<!-- =============================== -->
+<div class="screen" id="screen2">
+<div class="lesson-card">
+  <div class="emoji-icon">🏛️</div>
+  <h2>Épreuve I — La Jurisprudence</h2>
+  <div class="meander" style="margin-bottom:20px;"></div>
+
+  <div id="quiz1Container"></div>
+
+  <div id="quiz1Complete" style="display:none;">
+    <div class="level-complete-card">
+      <div style="font-size:3rem;">🏆</div>
+      <h2>Niveau I accompli !</h2>
+      <p id="quiz1Score" style="color:var(--text2);margin-top:8px;"></p>
+      <button class="btn-next" onclick="goToExercise(3)">Niveau suivant ➜</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- =============================== -->
+<!-- SCREEN 3: NIVEAU 2 — MOIS TRAVAILLÉS/PAYÉS (Leçon) -->
+<!-- =============================== -->
+<div class="screen" id="screen3">
+<div class="lesson-card">
+  <div class="emoji-icon">📊</div>
+  <h2>Niveau II — Mois travaillés & payés</h2>
+  <div class="meander" style="margin-bottom:20px;"></div>
+
+  <h3>📅 Combien de mois travaillés par an ?</h3>
+  <p>Un travailleur à temps plein bénéficie de :</p>
+  <p>• <strong>20 jours de vacances annuelles légales</strong> (≈ 4 semaines = 1 mois)</p>
+  <p>• <strong>10 jours fériés légaux</strong> (≈ 0,5 mois)</p>
+
+  <div class="highlight">
+    <strong>Calcul :</strong> 12 mois − 1 mois de vacances − 0,5 mois de jours fériés = <strong>environ 10,5 mois travaillés par an</strong>
+  </div>
+
+  <h3>💰 Combien de mois payés par an ?</h3>
+  <p>Le travailleur est payé pour 12 mois (dont ≈ 1,5 mois non travaillé), auxquels s'ajoutent :</p>
+
+  <p>• Le <span class="key-concept">double pécule de vacances</span> = 92 % du salaire mensuel brut (≈ 0,92 mois)</p>
+  <p>• Éventuellement un <span class="key-concept">13ème mois</span> (prime de fin d'année, selon le secteur)</p>
+
+  <div class="highlight">
+    <strong>Total :</strong> entre <strong>12,92 mois payés</strong> (sans 13ème mois) et <strong>13,92 mois payés</strong> (avec 13ème mois)
+  </div>
+
+  <div class="warn">
+    <div class="warn-title">💡 La différence est considérable !</div>
+    <p>Un salarié belge travaille ± 10,5 mois mais peut être payé jusqu'à ± 13,92 mois. C'est un avantage important du statut de salarié en Belgique.</p>
+  </div>
+
+  <h3>📖 Notions complémentaires</h3>
+  <div class="example">
+    <div class="example-title">L'exercice de vacances vs l'année de vacances</div>
+    <p>Les droits aux vacances sont calculés sur base des prestations de l'<strong>année civile précédente</strong> (l'exercice de vacances). Ainsi, les vacances prises en 2026 sont basées sur le travail effectué en 2025.</p>
+  </div>
+
+  <div class="example">
+    <div class="example-title">Le report des jours de vacances</div>
+    <p>Un travailleur dans l'impossibilité d'épuiser ses jours de vacances (maladie, accident...) conserve son droit aux jours de vacances jusqu'à 12 mois après la fin de l'exercice de vacances. C'est une évolution récente et importante du droit belge.</p>
+  </div>
+
+  <div style="text-align:center;margin-top:24px;">
+    <button class="btn-next" onclick="goToExercise(4)">Passer aux épreuves ➜</button>
+  </div>
+</div>
+</div>
+
+<!-- =============================== -->
+<!-- SCREEN 4: NIVEAU 2 — ACTIVITÉ DRAG & MATCH -->
+<!-- =============================== -->
+<div class="screen" id="screen4">
+<div class="lesson-card">
+  <div class="emoji-icon">🧩</div>
+  <h2>Épreuve II — Mois travaillés & payés</h2>
+  <div class="meander" style="margin-bottom:20px;"></div>
+
+  <div id="activity2Container"></div>
+
+  <div id="activity2Complete" style="display:none;">
+    <div class="level-complete-card">
+      <div style="font-size:3rem;">🏆</div>
+      <h2>Niveau II accompli !</h2>
+      <p id="activity2Score" style="color:var(--text2);margin-top:8px;"></p>
+      <button class="btn-next" onclick="goToExercise(5)">Niveau suivant ➜</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- =============================== -->
+<!-- SCREEN 5: NIVEAU 3 — OUVRIERS vs EMPLOYÉS (Leçon) -->
+<!-- =============================== -->
+<div class="screen" id="screen5">
+<div class="lesson-card">
+  <div class="emoji-icon">👷‍♂️</div>
+  <h2>Niveau III — Ouvriers vs Employés</h2>
+  <div class="meander" style="margin-bottom:20px;"></div>
+
+  <h3>👷 Les Ouvriers</h3>
+  <p>Le simple et le double pécule de vacances sont payés <strong>entre le 2 mai et le 30 juin</strong> par la <span class="key-concept">caisse de vacances</span> (ONVA ou caisse sectorielle). Ce n'est <strong>pas l'employeur</strong> qui paie directement.</p>
+
+  <div class="warn">
+    <div class="warn-title">⚠️ Conséquence importante</div>
+    <p>L'ouvrier reçoit <strong>tout en une fois</strong> (simple + double pécule) entre mai et juin. Lorsqu'il prend ses vacances plus tard, <strong>il ne touche plus rien</strong>. Il doit donc avoir budgété cet argent !</p>
+  </div>
+
+  <p>Le pécule brut des ouvriers = <strong>15,38 %</strong> des rémunérations de l'année précédente (simple + double pécule inclus).</p>
+
+  <h3>💼 Les Employés</h3>
+  <p>Le <strong>simple pécule</strong> (= maintien du salaire) est payé <strong>par l'employeur</strong> au moment de la prise effective des congés.</p>
+  <p>Le <strong>double pécule</strong> (= 92 % du salaire brut) est payé par l'employeur, généralement en mai ou juin.</p>
+
+  <h3>📊 Tableau comparatif</h3>
+  <table class="compare-table">
+    <tr><th></th><th>👷 Ouvriers</th><th>💼 Employés</th></tr>
+    <tr><td style="font-weight:600;color:var(--gold);">Qui paie ?</td><td>Caisse de vacances (ONVA)</td><td>L'employeur</td></tr>
+    <tr><td style="font-weight:600;color:var(--gold);">Simple pécule</td><td>Mai-Juin (avec le double)</td><td>Au moment des vacances</td></tr>
+    <tr><td style="font-weight:600;color:var(--gold);">Double pécule</td><td>Mai-Juin (avec le simple)</td><td>Mai ou Juin</td></tr>
+    <tr><td style="font-weight:600;color:var(--gold);">Pendant les vacances</td><td>Plus rien (déjà versé)</td><td>Salaire normal maintenu</td></tr>
+    <tr><td style="font-weight:600;color:var(--gold);">Calcul</td><td>15,38 % du salaire brut N-1</td><td>Simple : salaire normal<br>Double : 92 % du brut</td></tr>
+  </table>
+
+  <div style="text-align:center;margin-top:24px;">
+    <button class="btn-next" onclick="goToExercise(6)">Passer aux épreuves ➜</button>
+  </div>
+</div>
+</div>
+
+<!-- =============================== -->
+<!-- SCREEN 6: NIVEAU 3 — ACTIVITÉ MATCHING + QUIZ -->
+<!-- =============================== -->
+<div class="screen" id="screen6">
+<div class="lesson-card">
+  <div class="emoji-icon">⚔️</div>
+  <h2>Épreuve III — Ouvriers vs Employés</h2>
+  <div class="meander" style="margin-bottom:20px;"></div>
+
+  <div id="activity3Container"></div>
+
+  <div id="activity3Complete" style="display:none;">
+    <div class="level-complete-card">
+      <div style="font-size:3rem;">🏆</div>
+      <h2>Niveau III accompli !</h2>
+      <p id="activity3Score" style="color:var(--text2);margin-top:8px;"></p>
+      <button class="btn-next" onclick="goToExercise(7)">Voir les résultats ➜</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- =============================== -->
+<!-- SCREEN 7: RÉSULTATS FINAUX -->
+<!-- =============================== -->
+<div class="screen" id="screen7">
+<div class="final-screen">
+  <div class="final-laurel">🏛️</div>
+  <h1 style="font-family:'Cinzel',serif;color:var(--gold);font-size:1.8rem;margin-bottom:8px;">Parcours accompli !</h1>
+  <p style="color:var(--text2);font-style:italic;margin-bottom:20px;">Tu as traversé le temple de Thémis avec honneur.</p>
+
+  <div class="final-score" id="finalScore">0 / 0</div>
+  <div class="stars" id="finalStars"></div>
+
+  <div id="finalDetails" style="margin:20px 0;"></div>
+
+  <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px;">
+    <button onclick="openLB('app')" style="padding:12px 24px;border-radius:var(--radius);border:1px solid var(--accent);background:transparent;color:var(--accent);font-weight:700;cursor:pointer;font-family:'Cinzel',serif;">🏆 Classement</button>
+    <button onclick="openLB('global')" style="padding:12px 24px;border-radius:var(--radius);border:1px solid var(--orange);background:transparent;color:var(--orange);font-weight:700;cursor:pointer;font-family:'Cinzel',serif;">🌍 Général</button>
+    <button onclick="restartGame()" style="padding:12px 24px;border-radius:var(--radius);border:1px solid var(--gold);background:transparent;color:var(--gold);font-weight:700;cursor:pointer;font-family:'Cinzel',serif;">🔄 Rejouer</button>
+  </div>
+</div>
+</div>
+
+<!-- ===== MODAL EMAIL ===== -->
+<div id="emailOverlay" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(10,10,18,0.85);backdrop-filter:blur(12px);align-items:center;justify-content:center;">
+  <div style="background:var(--bg2);border:1px solid rgba(212,165,71,0.2);border-radius:16px;padding:36px;max-width:440px;width:92%;text-align:center;box-shadow:0 0 60px rgba(212,165,71,0.1);">
+    <div style="font-size:2.5rem;margin-bottom:12px;">⚖️</div>
+    <h2 style="font-family:'Cinzel',serif;font-size:1.3rem;color:var(--gold);margin-bottom:4px;">Identification</h2>
+    <p style="font-size:0.88rem;color:var(--text2);margin-bottom:20px;font-style:italic;">Entre ton adresse email scolaire pour accéder au temple.</p>
+    <input type="email" id="emailInput" placeholder="prenom.nom@eleve.istlm.be"
+      style="width:100%;padding:13px 16px;border-radius:12px;border:1px solid rgba(212,165,71,0.2);background:var(--bg3);color:var(--text);font-size:1rem;outline:none;margin-bottom:12px;font-family:'Cormorant Garamond',serif;"
+      onkeydown="if(event.key==='Enter')validateEmail()">
+    <div id="emailError" style="color:var(--red);font-size:0.82rem;margin-bottom:12px;min-height:1.2em;"></div>
+    <button id="emailBtn" onclick="validateEmail()"
+      style="width:100%;padding:13px;border-radius:12px;border:none;background:var(--gold);color:var(--bg);font-size:1rem;font-weight:700;cursor:pointer;font-family:'Cinzel',serif;letter-spacing:1px;transition:all 0.3s;">
+      ✅ Entrer dans le temple
+    </button>
+  </div>
+</div>
+
+<!-- ===== MODAL CLASSEMENT ===== -->
+<div id="lbOverlay" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(10,10,18,0.85);backdrop-filter:blur(12px);" onclick="if(event.target===this)closeLB()">
+  <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--bg2);border:1px solid rgba(212,165,71,0.2);border-radius:16px;padding:28px;width:95%;max-width:620px;max-height:85vh;overflow-y:auto;box-shadow:0 0 60px rgba(212,165,71,0.1);">
+    <button onclick="closeLB()" style="position:absolute;top:12px;right:12px;background:none;border:none;color:var(--text2);font-size:1.5rem;cursor:pointer;">✕</button>
+    <div style="display:flex;gap:8px;margin-bottom:20px;">
+      <button id="lbTabApp" onclick="switchLBTab('app')" style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);font-weight:700;cursor:pointer;font-family:'Cinzel',serif;font-size:0.82rem;">🏆 Cette application</button>
+      <button id="lbTabGlobal" onclick="switchLBTab('global')" style="flex:1;padding:10px;border-radius:10px;border:1px solid var(--orange);background:transparent;color:var(--orange);font-weight:700;cursor:pointer;font-family:'Cinzel',serif;font-size:0.82rem;">🌍 Classement général</button>
+    </div>
+    <div id="lbContent"><div style="text-align:center;padding:40px;color:var(--text2);">Chargement…</div></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// APP STATE
+// ============================================================
+const APP = {
+  email: localStorage.getItem('student_email') || '',
+  classe: localStorage.getItem('student_classe') || '',
+  currentScreen: 0,
+  score: 0,
+  maxScore: 0,
+  completedExercises: [],
+  exerciseStartTime: null,
+  exerciseTimes: {},
+  exerciseScores: {},
+  scoreBeforeExercise: 0,
+  globalTimerStart: null,
+  globalTimerInterval: null,
+  completed: new Set()
+};
+
+const EXERCISES = [
+  { title: "Accueil", maxPoints: 0 },
+  { title: "Leçon I — La Jurisprudence", maxPoints: 0 },
+  { title: "Épreuve I — La Jurisprudence", maxPoints: 30 },
+  { title: "Leçon II — Mois travaillés & payés", maxPoints: 0 },
+  { title: "Épreuve II — Mois travaillés & payés", maxPoints: 40 },
+  { title: "Leçon III — Ouvriers vs Employés", maxPoints: 0 },
+  { title: "Épreuve III — Ouvriers vs Employés", maxPoints: 40 },
+  { title: "Résultats finaux", maxPoints: 0 }
+];
+
+const LEVELS = [
+  { name: "La Jurisprudence", icon: "📜", screens: [1,2] },
+  { name: "Mois travaillés & payés", icon: "📊", screens: [3,4] },
+  { name: "Ouvriers vs Employés", icon: "👷", screens: [5,6] }
+];
+
+// ============================================================
+// TRACKING — Configuration
+// ============================================================
+const TRACKING = {
+  appName: "Thémis — Droit Social",
+  totalNiveaux: 3,
+  sessionId: null,
+  scriptUrl: "https://script.google.com/macros/s/AKfycbx9bRMVuHU2mgFLii1KcQXD3LdZahnDH1rf1cWv9RuDvQAt0l3VtLtxzmbH7MtpJWRjfA/exec"
+};
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function renderNav() {
+  const nav = document.getElementById('navBar');
+  nav.innerHTML = '';
+  const labels = ['🏠','I','①','II','②','III','③','🏁'];
+  for (let i = 0; i < 8; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'nav-dot';
+    const isLocked = i >= 2 && !canAccess(i);
+    if (isLocked) dot.classList.add('locked');
+    if (i === APP.currentScreen) dot.classList.add('active');
+    if (APP.completed.has(i)) dot.classList.add('completed');
+    dot.textContent = labels[i];
+    if (!isLocked) dot.onclick = () => goToExercise(i);
+    nav.appendChild(dot);
+  }
+}
+
+function canAccess(idx) {
+  if (idx <= 1) return true;
+  // Screens come in pairs: lesson (odd) + exercise (even)
+  // To access screen N, the previous exercise screen must be completed
+  if (idx === 2) return true; // Quiz 1 accessible after lesson 1
+  if (idx === 3) return APP.completed.has(2); // Lesson 2 needs quiz 1 done
+  if (idx === 4) return APP.completed.has(2); // Quiz 2 needs quiz 1 done
+  if (idx === 5) return APP.completed.has(4); // Lesson 3 needs quiz 2 done
+  if (idx === 6) return APP.completed.has(4); // Quiz 3 needs quiz 2 done
+  if (idx === 7) return APP.completed.has(6); // Final needs quiz 3 done
+  return false;
+}
+
+function goToExercise(idx) {
+  if (idx >= 2 && !canAccess(idx)) return;
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen' + idx).classList.add('active');
+  APP.currentScreen = idx;
+  renderNav();
+  updateWelcomeScreen();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Start timer for exercise screens
+  if ([2,4,6].includes(idx) && !APP.completedExercises.includes(idx)) {
+    startExerciseTimer(idx);
+  }
+}
+
+// ============================================================
+// WELCOME SCREEN
+// ============================================================
+function updateWelcomeScreen() {
+  const info = document.getElementById('studentInfo');
+  if (APP.email) {
+    const name = APP.email.split('@')[0].split(/[._-]/).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+    info.innerHTML = `🎓 ${name} — ${APP.classe}`;
+  }
+
+  const list = document.getElementById('levelList');
+  list.innerHTML = '';
+  LEVELS.forEach((lv, i) => {
+    const exIdx = lv.screens[1]; // exercise screen index
+    const isCompleted = APP.completed.has(exIdx);
+    const isLocked = !canAccess(lv.screens[0]);
+    const div = document.createElement('div');
+    div.className = 'level-item' + (isCompleted ? ' completed-level' : '') + (isLocked ? ' locked-level' : '');
+    div.innerHTML = `
+      <div class="level-num">${i + 1}</div>
+      <div class="level-title">${lv.icon} ${lv.name}</div>
+      <div class="level-status">${isCompleted ? '✅' : isLocked ? '🔒' : '➜'}</div>
+    `;
+    if (!isLocked) div.onclick = () => goToExercise(lv.screens[0]);
+    list.appendChild(div);
+  });
+
+  const done = [2,4,6].filter(i => APP.completed.has(i)).length;
+  document.getElementById('globalProgress').style.width = (done / 3 * 100) + '%';
+  document.getElementById('globalProgressText').textContent = `${done} / 3 niveaux complétés`;
+}
+
+// ============================================================
+// QUIZ 1 — JURISPRUDENCE
+// ============================================================
+const quiz1Data = [
+  {
+    q: "Qu'est-ce que la jurisprudence ?",
+    options: [
+      "L'ensemble des lois votées par le Parlement",
+      "L'ensemble des décisions rendues par les tribunaux sur des cas concrets",
+      "Le règlement intérieur d'une entreprise",
+      "Les articles de la Constitution belge"
+    ],
+    correct: 1,
+    feedback: "La jurisprudence est bien l'ensemble des décisions rendues par les tribunaux. Elle aide à comprendre comment la loi est interprétée concrètement."
+  },
+  {
+    q: "En Belgique, un juge est-il obligé de suivre la décision d'un autre tribunal ?",
+    options: [
+      "Oui, c'est obligatoire dans tous les cas",
+      "Non, mais les décisions des juridictions supérieures ont une forte influence",
+      "Oui, seulement si la décision date de moins de 5 ans",
+      "Non, la jurisprudence n'a aucune utilité en Belgique"
+    ],
+    correct: 1,
+    feedback: "Exact ! En Belgique, la jurisprudence n'a pas de force obligatoire, mais les décisions de la Cour de cassation et des Cours du travail influencent fortement la pratique."
+  },
+  {
+    q: "Selon l'article 35 de la loi du 3 juillet 1978, qu'est-ce qu'un motif grave ?",
+    options: [
+      "Une absence de plus de 3 jours sans certificat médical",
+      "Toute faute qui rend immédiatement et définitivement impossible toute collaboration professionnelle",
+      "Un désaccord entre l'employeur et le travailleur sur le salaire",
+      "Une restructuration de l'entreprise"
+    ],
+    correct: 1,
+    feedback: "Le motif grave est défini par la loi comme rendant « immédiatement et définitivement impossible toute collaboration professionnelle ». C'est la jurisprudence qui en précise les contours cas par cas."
+  },
+  {
+    q: "Dans le cas de l'infirmière maintenue en poste après la lettre de licenciement, qu'a décidé le juge ?",
+    options: [
+      "Le licenciement était justifié car la faute était grave",
+      "Le licenciement était irrégulier car l'employeur a montré que la collaboration restait possible",
+      "L'infirmière devait rembourser son salaire",
+      "L'employeur devait payer le double de l'indemnité"
+    ],
+    correct: 1,
+    feedback: "En la maintenant au travail, l'employeur a implicitement montré que la collaboration professionnelle restait possible. Le motif grave n'était donc pas justifié."
+  },
+  {
+    q: "Quel est le délai dont dispose l'employeur pour notifier un licenciement pour motif grave après avoir pris connaissance des faits ?",
+    options: [
+      "24 heures",
+      "3 jours ouvrables",
+      "1 semaine",
+      "1 mois"
+    ],
+    correct: 1,
+    feedback: "L'employeur dispose de 3 jours ouvrables pour notifier le congé pour motif grave après avoir eu connaissance des faits."
+  }
+];
+
+function initQuiz1() {
+  const container = document.getElementById('quiz1Container');
+  let currentQ = 0;
+  let score = 0;
+  const maxScore = quiz1Data.length * 6; // 6 pts per question
+
+  function renderQuestion() {
+    if (currentQ >= quiz1Data.length) {
+      finishQuiz1(score, maxScore);
+      return;
+    }
+    const q = quiz1Data[currentQ];
+    let html = `<div class="quiz-question">${currentQ + 1}/${quiz1Data.length} — ${q.q}</div>`;
+    q.options.forEach((opt, i) => {
+      html += `<button class="quiz-option" data-idx="${i}" onclick="answerQuiz1(this, ${i}, ${q.correct})">${opt}</button>`;
+    });
+    html += `<div class="quiz-feedback" id="qf1"></div>`;
+    html += `<div id="q1Next" style="text-align:center;display:none;margin-top:12px;"><button class="btn-next" onclick="nextQ1()">Suivant ➜</button></div>`;
+    container.innerHTML = html;
+  }
+
+  window.answerQuiz1 = function(btn, idx, correct) {
+    const btns = container.querySelectorAll('.quiz-option');
+    btns.forEach(b => { b.classList.add('disabled'); b.onclick = null; });
+    const fb = document.getElementById('qf1');
+    if (idx === correct) {
+      btn.classList.add('correct');
+      score += 6;
+      fb.className = 'quiz-feedback show correct';
+      fb.innerHTML = '✅ ' + quiz1Data[currentQ].feedback;
+    } else {
+      btn.classList.add('wrong');
+      btns[correct].classList.add('correct');
+      fb.className = 'quiz-feedback show wrong';
+      fb.innerHTML = '❌ ' + quiz1Data[currentQ].feedback;
+    }
+    document.getElementById('q1Next').style.display = 'block';
+  };
+
+  window.nextQ1 = function() {
+    currentQ++;
+    renderQuestion();
+  };
+
+  renderQuestion();
+}
+
+function finishQuiz1(score, maxScore) {
+  document.getElementById('quiz1Container').style.display = 'none';
+  document.getElementById('quiz1Complete').style.display = 'block';
+  document.getElementById('quiz1Score').textContent = `${score} / ${maxScore} points`;
+  completeExercise(2, score, maxScore);
+}
+
+// ============================================================
+// ACTIVITY 2 — MOIS TRAVAILLÉS/PAYÉS (Mixed quiz + matching)
+// ============================================================
+function initActivity2() {
+  const container = document.getElementById('activity2Container');
+  let phase = 0;
+  let totalScore = 0;
+  const maxScore = 40;
+
+  function renderPhase() {
+    if (phase === 0) renderMatchPhase();
+    else if (phase === 1) renderCalcQuiz();
+    else finishActivity2(totalScore, maxScore);
+  }
+
+  // Phase 1: Match concepts to values
+  function renderMatchPhase() {
+    const pairs = [
+      { left: "Vacances annuelles légales", right: "20 jours" },
+      { left: "Jours fériés légaux", right: "10 jours" },
+      { left: "Double pécule de vacances", right: "92 % du salaire brut" },
+      { left: "Mois travaillés par an (≈)", right: "10,5 mois" },
+      { left: "Mois payés maximum (≈)", right: "13,92 mois" }
+    ];
+
+    let leftItems = pairs.map((p, i) => ({ text: p.left, id: i }));
+    let rightItems = pairs.map((p, i) => ({ text: p.right, id: i }));
+    rightItems = rightItems.sort(() => Math.random() - 0.5);
+
+    let selected = null;
+    let matched = 0;
+    let errors = 0;
+
+    let html = '<p style="color:var(--text2);font-style:italic;margin-bottom:16px;">Associe chaque concept à la bonne valeur en cliquant d\'abord sur un concept (colonne gauche), puis sur la valeur correspondante (colonne droite).</p>';
+    html += '<div class="match-grid">';
+    html += '<div>';
+    leftItems.forEach(item => {
+      html += `<div class="match-item" data-side="left" data-id="${item.id}" id="ml${item.id}">${item.text}</div>`;
+    });
+    html += '</div><div>';
+    rightItems.forEach(item => {
+      html += `<div class="match-item" data-side="right" data-id="${item.id}" id="mr${item.id}">${item.text}</div>`;
+    });
+    html += '</div></div>';
+    html += '<div id="matchFeedback" style="margin-top:12px;"></div>';
+    container.innerHTML = html;
+
+    container.querySelectorAll('.match-item').forEach(el => {
+      el.onclick = function() {
+        if (this.classList.contains('matched')) return;
+        const side = this.dataset.side;
+        const id = parseInt(this.dataset.id);
+
+        if (!selected) {
+          if (side === 'left') {
+            container.querySelectorAll('.match-item.selected').forEach(s => s.classList.remove('selected'));
+            this.classList.add('selected');
+            selected = { side, id, el: this };
+          }
+        } else {
+          if (side === 'left') {
+            selected.el.classList.remove('selected');
+            this.classList.add('selected');
+            selected = { side, id, el: this };
+          } else if (side === 'right') {
+            if (selected.id === id) {
+              selected.el.classList.remove('selected');
+              selected.el.classList.add('matched');
+              this.classList.add('matched');
+              matched++;
+              totalScore += 4; // 4 pts per match, 5 matches = 20
+              if (matched === pairs.length) {
+                document.getElementById('matchFeedback').innerHTML = '<div class="quiz-feedback show correct">✅ Parfait ! Toutes les associations sont correctes.</div>';
+                setTimeout(() => { phase = 1; renderPhase(); }, 1500);
+              }
+            } else {
+              errors++;
+              this.classList.add('wrong-match');
+              setTimeout(() => this.classList.remove('wrong-match'), 600);
+            }
+            selected = null;
+          }
+        }
+      };
+    });
+  }
+
+  // Phase 2: Calculation quiz
+  function renderCalcQuiz() {
+    const questions = [
+      {
+        q: "Un travailleur à temps plein travaille combien de mois par an (approximativement) ?",
+        options: ["12 mois", "11 mois", "10,5 mois", "9 mois"],
+        correct: 2,
+        fb: "12 mois − 1 mois de vacances − 0,5 mois de jours fériés = environ 10,5 mois."
+      },
+      {
+        q: "Que représente le double pécule de vacances en pourcentage du salaire mensuel brut ?",
+        options: ["80 %", "92 %", "100 %", "108 %"],
+        correct: 1,
+        fb: "Le double pécule = 92 % du salaire mensuel brut pour une année complète."
+      },
+      {
+        q: "Sur quelle base sont calculés les droits aux vacances en 2026 ?",
+        options: ["Les prestations de 2026", "Les prestations de 2025", "Les prestations de 2024", "La moyenne des 3 dernières années"],
+        correct: 1,
+        fb: "L'exercice de vacances est l'année civile précédente. Les vacances 2026 sont basées sur le travail effectué en 2025."
+      },
+      {
+        q: "Un travailleur malade qui ne peut pas prendre ses congés perd-il ses jours de vacances ?",
+        options: ["Oui, les jours sont définitivement perdus", "Non, il peut les reporter jusqu'à 12 mois après la fin de l'exercice de vacances", "Oui, sauf s'il a un certificat médical de plus de 30 jours", "Non, ils sont automatiquement convertis en argent"],
+        correct: 1,
+        fb: "Évolution récente : les jours de vacances non pris pour maladie ou accident peuvent être reportés jusqu'à 12 mois après la fin de l'exercice de vacances."
+      }
+    ];
+
+    let cq = 0;
+    let qScore = 0;
+
+    function renderCQ() {
+      if (cq >= questions.length) {
+        totalScore += qScore;
+        phase = 2;
+        renderPhase();
+        return;
+      }
+      const q = questions[cq];
+      let html = `<div class="quiz-question">${cq + 1}/${questions.length} — ${q.q}</div>`;
+      q.options.forEach((opt, i) => {
+        html += `<button class="quiz-option" onclick="ansA2(this,${i},${q.correct})">${opt}</button>`;
+      });
+      html += '<div class="quiz-feedback" id="a2fb"></div>';
+      html += '<div id="a2next" style="text-align:center;display:none;margin-top:12px;"><button class="btn-next" onclick="nextA2()">Suivant ➜</button></div>';
+      container.innerHTML = html;
+    }
+
+    window.ansA2 = function(btn, idx, correct) {
+      container.querySelectorAll('.quiz-option').forEach(b => { b.classList.add('disabled'); b.onclick = null; });
+      const fb = document.getElementById('a2fb');
+      if (idx === correct) {
+        btn.classList.add('correct');
+        qScore += 5;
+        fb.className = 'quiz-feedback show correct';
+        fb.innerHTML = '✅ ' + questions[cq].fb;
+      } else {
+        btn.classList.add('wrong');
+        container.querySelectorAll('.quiz-option')[correct].classList.add('correct');
+        fb.className = 'quiz-feedback show wrong';
+        fb.innerHTML = '❌ ' + questions[cq].fb;
+      }
+      document.getElementById('a2next').style.display = 'block';
+    };
+
+    window.nextA2 = function() { cq++; renderCQ(); };
+    renderCQ();
+  }
+
+  function finishActivity2(score, max) {
+    container.style.display = 'none';
+    document.getElementById('activity2Complete').style.display = 'block';
+    document.getElementById('activity2Score').textContent = `${score} / ${max} points`;
+    completeExercise(4, score, max);
+  }
+
+  renderPhase();
+}
+
+// ============================================================
+// ACTIVITY 3 — OUVRIERS vs EMPLOYÉS (Sorting + quiz)
+// ============================================================
+function initActivity3() {
+  const container = document.getElementById('activity3Container');
+  let phase = 0;
+  let totalScore = 0;
+  const maxScore = 40;
+
+  function renderPhase() {
+    if (phase === 0) renderSortPhase();
+    else if (phase === 1) renderQuizPhase();
+    else finishActivity3(totalScore, maxScore);
+  }
+
+  // Phase 1: Sort statements into OUVRIER or EMPLOYÉ
+  function renderSortPhase() {
+    const statements = [
+      { text: "Le pécule est payé par la caisse de vacances (ONVA)", answer: "ouvrier" },
+      { text: "Le simple pécule est versé au moment de la prise de congé", answer: "employe" },
+      { text: "Simple + double pécule versés en une seule fois (mai-juin)", answer: "ouvrier" },
+      { text: "Le pécule brut = 15,38 % des rémunérations N-1", answer: "ouvrier" },
+      { text: "Le double pécule = 92 % du salaire mensuel brut", answer: "employe" },
+      { text: "C'est l'employeur qui effectue le paiement du pécule", answer: "employe" },
+      { text: "Ne reçoit plus rien au moment effectif des vacances", answer: "ouvrier" },
+      { text: "Le salaire normal est maintenu pendant les vacances", answer: "employe" }
+    ];
+
+    const shuffled = statements.sort(() => Math.random() - 0.5);
+    let current = 0;
+    let sortScore = 0;
+
+    function renderStatement() {
+      if (current >= shuffled.length) {
+        totalScore += sortScore;
+        container.innerHTML = `<div class="quiz-feedback show correct" style="text-align:center;">✅ Tri terminé ! ${sortScore}/${shuffled.length * 2.5} points<br><em>Passons aux questions...</em></div>`;
+        setTimeout(() => { phase = 1; renderPhase(); }, 2000);
+        return;
+      }
+
+      const s = shuffled[current];
+      let html = `<p style="color:var(--text2);font-style:italic;margin-bottom:12px;">Classe chaque affirmation dans la bonne catégorie :</p>`;
+      html += `<div style="text-align:center;font-size:0.8rem;color:var(--text3);margin-bottom:8px;">${current + 1} / ${shuffled.length}</div>`;
+      html += `<div style="background:var(--card2);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin:16px 0;text-align:center;font-size:1.05rem;line-height:1.5;">${s.text}</div>`;
+      html += `<div style="display:flex;gap:12px;justify-content:center;">
+        <button class="btn-secondary" style="flex:1;max-width:200px;" onclick="sortAnswer('ouvrier')">👷 Ouvrier</button>
+        <button class="btn-secondary" style="flex:1;max-width:200px;" onclick="sortAnswer('employe')">💼 Employé</button>
+      </div>`;
+      html += `<div id="sortFb" class="quiz-feedback" style="margin-top:12px;"></div>`;
+      container.innerHTML = html;
+    }
+
+    window.sortAnswer = function(answer) {
+      const correct = shuffled[current].answer;
+      const fb = document.getElementById('sortFb');
+      const btns = container.querySelectorAll('.btn-secondary');
+      btns.forEach(b => b.onclick = null);
+
+      if (answer === correct) {
+        sortScore += 2.5;
+        fb.className = 'quiz-feedback show correct';
+        fb.textContent = '✅ Correct !';
+      } else {
+        fb.className = 'quiz-feedback show wrong';
+        fb.textContent = `❌ C'était : ${correct === 'ouvrier' ? '👷 Ouvrier' : '💼 Employé'}`;
+      }
+      setTimeout(() => { current++; renderStatement(); }, 1200);
+    };
+
+    renderStatement();
+  }
+
+  // Phase 2: Quiz
+  function renderQuizPhase() {
+    const questions = [
+      {
+        q: "Qui paie le pécule de vacances des ouvriers ?",
+        options: ["L'employeur directement", "La caisse de vacances (ONVA ou caisse sectorielle)", "L'ONSS", "La mutuelle"],
+        correct: 1,
+        fb: "Le pécule des ouvriers est payé par la caisse de vacances auprès de laquelle l'employeur est affilié, pas par l'employeur directement."
+      },
+      {
+        q: "Un ouvrier reçoit son pécule de vacances en mai. Que se passe-t-il quand il prend ses vacances en août ?",
+        options: ["Il reçoit un deuxième paiement", "Il ne reçoit plus rien, tout a déjà été versé", "Il reçoit uniquement le simple pécule", "Son salaire est doublé"],
+        correct: 1,
+        fb: "L'ouvrier reçoit tout (simple + double pécule) en une seule fois entre mai et juin. Il doit budgéter cet argent pour ses vacances effectives."
+      }
+    ];
+
+    let cq = 0;
+    let qScore = 0;
+
+    function renderCQ() {
+      if (cq >= questions.length) {
+        totalScore += qScore;
+        phase = 2;
+        renderPhase();
+        return;
+      }
+      const q = questions[cq];
+      let html = `<div class="quiz-question">${cq + 1}/${questions.length} — ${q.q}</div>`;
+      q.options.forEach((opt, i) => {
+        html += `<button class="quiz-option" onclick="ansA3(this,${i},${q.correct})">${opt}</button>`;
+      });
+      html += '<div class="quiz-feedback" id="a3fb"></div>';
+      html += '<div id="a3next" style="text-align:center;display:none;margin-top:12px;"><button class="btn-next" onclick="nextA3()">Suivant ➜</button></div>';
+      container.innerHTML = html;
+    }
+
+    window.ansA3 = function(btn, idx, correct) {
+      container.querySelectorAll('.quiz-option').forEach(b => { b.classList.add('disabled'); b.onclick = null; });
+      const fb = document.getElementById('a3fb');
+      if (idx === correct) {
+        btn.classList.add('correct');
+        qScore += 10;
+        fb.className = 'quiz-feedback show correct';
+        fb.innerHTML = '✅ ' + questions[cq].fb;
+      } else {
+        btn.classList.add('wrong');
+        container.querySelectorAll('.quiz-option')[correct].classList.add('correct');
+        fb.className = 'quiz-feedback show wrong';
+        fb.innerHTML = '❌ ' + questions[cq].fb;
+      }
+      document.getElementById('a3next').style.display = 'block';
+    };
+
+    window.nextA3 = function() { cq++; renderCQ(); };
+    renderCQ();
+  }
+
+  function finishActivity3(score, max) {
+    container.style.display = 'none';
+    document.getElementById('activity3Complete').style.display = 'block';
+    document.getElementById('activity3Score').textContent = `${score} / ${max} points`;
+    completeExercise(6, score, max);
+  }
+
+  renderPhase();
+}
+
+// ============================================================
+// EXERCISE COMPLETION
+// ============================================================
+function completeExercise(idx, points, pointsMax) {
+  if (APP.completedExercises.includes(idx)) return;
+  APP.completedExercises.push(idx);
+  APP.completed.add(idx);
+  APP.score += points;
+  APP.maxScore += pointsMax;
+
+  const result = stopExerciseTimer(idx);
+  const temps = result ? result.temps : 0;
+  const exerciseName = EXERCISES[idx].title;
+  sendResult(exerciseName, points, pointsMax, temps);
+  renderNav();
+  updateWelcomeScreen();
+}
+
+// ============================================================
+// FINAL SCREEN
+// ============================================================
+function showFinalScreen() {
+  const pct = APP.maxScore > 0 ? Math.round(APP.score / APP.maxScore * 100) : 0;
+  document.getElementById('finalScore').textContent = `${APP.score} / ${APP.maxScore} points (${pct}%)`;
+
+  let stars = '';
+  if (pct >= 90) stars = '⭐⭐⭐';
+  else if (pct >= 70) stars = '⭐⭐';
+  else if (pct >= 50) stars = '⭐';
+  else stars = '💪';
+  document.getElementById('finalStars').textContent = stars;
+
+  let details = '';
+  const levels = [
+    { name: 'Jurisprudence', idx: 2 },
+    { name: 'Mois travaillés & payés', idx: 4 },
+    { name: 'Ouvriers vs Employés', idx: 6 }
+  ];
+  levels.forEach(lv => {
+    const s = APP.exerciseScores[lv.idx];
+    if (s) {
+      const p = Math.round(s.points / s.max * 100);
+      const c = p >= 80 ? 'var(--green)' : p >= 50 ? 'var(--orange)' : 'var(--red)';
+      details += `<div style="display:flex;justify-content:space-between;padding:10px 16px;background:var(--card);border-radius:10px;margin:6px 0;"><span>${lv.name}</span><span style="font-weight:700;color:${c};">${s.points}/${s.max} (${p}%)</span></div>`;
+    }
+  });
+  document.getElementById('finalDetails').innerHTML = details;
+}
+
+// ============================================================
+// TRACKING — Timer
+// ============================================================
+function startGlobalTimer() {
+  APP.globalTimerStart = Date.now();
+  const el = document.getElementById('globalTimer');
+  el.style.display = 'inline';
+  APP.globalTimerInterval = setInterval(() => {
+    const s = Math.floor((Date.now() - APP.globalTimerStart) / 1000);
+    const m = Math.floor(s / 60);
+    const sec = s % 60;
+    el.textContent = `⏱️ ${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+  }, 1000);
+}
+
+function startExerciseTimer(idx) {
+  APP.exerciseTimes[idx] = { start: Date.now() };
+  APP.scoreBeforeExercise = APP.score;
+}
+
+function stopExerciseTimer(idx) {
+  const t = APP.exerciseTimes[idx];
+  if (!t || t.end) return null;
+  t.end = Date.now();
+  const temps = Math.round((t.end - t.start) / 1000);
+  const points = APP.score - APP.scoreBeforeExercise;
+  return { temps, points };
+}
+
+function formatTime(s) {
+  if (s <= 0) return '—';
+  const m = Math.floor(s / 60);
+  const sec = s % 60;
+  return m > 0 ? `${m}m${String(sec).padStart(2,'0')}s` : `${sec}s`;
+}
+
+// ============================================================
+// TRACKING — Email Modal
+// ============================================================
+function showEmailModal() {
+  const overlay = document.getElementById('emailOverlay');
+  overlay.style.display = 'flex';
+  const input = document.getElementById('emailInput');
+  const saved = localStorage.getItem('student_email');
+  if (saved) input.value = saved;
+  input.focus();
+  document.getElementById('emailError').textContent = '';
+}
+
+function validateEmail() {
+  const input = document.getElementById('emailInput');
+  const email = input.value.trim().toLowerCase();
+  const errorEl = document.getElementById('emailError');
+  const btn = document.getElementById('emailBtn');
+
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    errorEl.textContent = '⚠️ Format d\'email invalide';
+    return;
+  }
+
+  btn.textContent = '⏳ Vérification...';
+  btn.disabled = true;
+  errorEl.textContent = '';
+
+  const cbName = '_cb_email_' + Date.now();
+  const timeout = setTimeout(() => {
+    delete window[cbName];
+    const s = document.getElementById(cbName);
+    if (s) s.remove();
+    btn.textContent = '✅ Entrer dans le temple';
+    btn.disabled = false;
+    errorEl.textContent = '⚠️ Timeout — réessaie.';
+  }, 10000);
+
+  window[cbName] = function(resp) {
+    clearTimeout(timeout);
+    delete window[cbName];
+    const s = document.getElementById(cbName);
+    if (s) s.remove();
+    btn.textContent = '✅ Entrer dans le temple';
+    btn.disabled = false;
+
+    if (resp && resp.found) {
+      APP.email = email;
+      APP.classe = resp.classe || '';
+      localStorage.setItem('student_email', email);
+      localStorage.setItem('student_classe', APP.classe);
+      TRACKING.sessionId = new Date().toISOString();
+      document.getElementById('emailOverlay').style.display = 'none';
+      startGlobalTimer();
+      updateWelcomeScreen();
+      renderNav();
+    } else {
+      errorEl.textContent = '❌ Email non reconnu. Contacte ton professeur.';
+    }
+  };
+
+  const s = document.createElement('script');
+  s.id = cbName;
+  s.src = `${TRACKING.scriptUrl}?action=check_email&email=${encodeURIComponent(email)}&callback=${cbName}`;
+  s.onerror = () => {
+    clearTimeout(timeout);
+    delete window[cbName];
+    s.remove();
+    btn.textContent = '✅ Entrer dans le temple';
+    btn.disabled = false;
+    errorEl.textContent = '⚠️ Erreur réseau. Réessaie.';
+  };
+  document.body.appendChild(s);
+}
+
+// ============================================================
+// TRACKING — Send Result
+// ============================================================
+function sendResult(niveau, points, pointsMax, temps) {
+  APP.exerciseScores[APP.currentScreen] = { points, max: pointsMax };
+
+  fetch(TRACKING.scriptUrl, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain" },
+    body: JSON.stringify({
+      email: APP.email,
+      classe: APP.classe,
+      app: TRACKING.appName,
+      niveau: niveau,
+      points: points,
+      pointsMax: pointsMax,
+      temps: temps,
+      totalNiveaux: TRACKING.totalNiveaux,
+      sessionId: TRACKING.sessionId
+    })
+  });
+}
+
+// ============================================================
+// TRACKING — Leaderboard
+// ============================================================
+function openLB(tab) {
+  document.getElementById('lbOverlay').style.display = 'block';
+  switchLBTab(tab || 'app');
+}
+function closeLB() { document.getElementById('lbOverlay').style.display = 'none'; }
+
+function switchLBTab(tab) {
+  const tabApp = document.getElementById('lbTabApp');
+  const tabGlobal = document.getElementById('lbTabGlobal');
+  if (tab === 'app') {
+    tabApp.style.background = 'var(--accent)'; tabApp.style.color = 'var(--bg)';
+    tabGlobal.style.background = 'transparent'; tabGlobal.style.color = 'var(--orange)';
+  } else {
+    tabGlobal.style.background = 'var(--orange)'; tabGlobal.style.color = 'var(--bg)';
+    tabApp.style.background = 'transparent'; tabApp.style.color = 'var(--accent)';
+  }
+  fetchLeaderboard(tab);
+}
+
+function fetchLeaderboard(tab) {
+  const content = document.getElementById('lbContent');
+  content.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text2);">⏳ Chargement…</div>';
+
+  const action = tab === 'app' ? 'leaderboard_app' : 'leaderboard_global';
+  const cbName = '_cb_lb_' + Date.now();
+
+  const timeout = setTimeout(() => {
+    delete window[cbName];
+    const s = document.getElementById(cbName);
+    if (s) s.remove();
+    content.innerHTML = '<div style="text-align:center;padding:40px;color:var(--red);">⚠️ Timeout</div>';
+  }, 10000);
+
+  window[cbName] = function(resp) {
+    clearTimeout(timeout);
+    delete window[cbName];
+    const s = document.getElementById(cbName);
+    if (s) s.remove();
+    const lbData = resp && (resp.leaderboard || resp.data);
+    if (!lbData || lbData.length === 0) {
+      content.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text2);">🏁 Aucun résultat pour le moment</div>';
+      return;
+    }
+    renderLeaderboard(lbData, tab);
+  };
+
+  let url = `${TRACKING.scriptUrl}?action=${action}&callback=${cbName}&mode=last`;
+  if (tab === 'app') url += `&app=${encodeURIComponent(TRACKING.appName)}`;
+  if (APP.classe) url += `&classe=${encodeURIComponent(APP.classe)}`;
+  const s = document.createElement('script');
+  s.id = cbName;
+  s.src = url;
+  s.onerror = () => {
+    clearTimeout(timeout);
+    delete window[cbName];
+    s.remove();
+    content.innerHTML = '<div style="text-align:center;padding:40px;color:var(--red);">⚠️ Erreur de connexion</div>';
+  };
+  document.body.appendChild(s);
+}
+
+function renderLeaderboard(data, tab) {
+  const content = document.getElementById('lbContent');
+  const myEmail = (APP.email || '').toLowerCase();
+
+  if (tab === 'global' && data.length > 0) {
+    data = data.slice().sort((a, b) => {
+      const pctA = a.pct || 0;
+      const pctB = b.pct || 0;
+      if (pctB !== pctA) return pctB - pctA;
+      return (a.totalTemps || 0) - (b.totalTemps || 0);
+    });
+    data.forEach((entry, i) => { entry.rang = i + 1; });
+  }
+
+  const classeLabel = APP.classe ? ` (${APP.classe})` : '';
+  const title = tab === 'app'
+    ? `🏆 ${TRACKING.appName}${classeLabel}`
+    : `🌍 Classement général${classeLabel}`;
+
+  const me = data.find(r => r.email === myEmail);
+  let html = `<div style="text-align:center;font-family:'Cinzel',serif;font-size:1rem;color:var(--gold);margin-bottom:16px;">${title}</div>`;
+
+  if (me) {
+    const pct = me.pct != null ? me.pct : 0;
+    const count = tab === 'app' ? (me.niveauxCompletes || 0) : (me.appsCompletes || 0);
+    const total = tab === 'app' ? (me.totalNiveaux || 0) : (me.totalPossibleNiveaux || 0);
+    const label = tab === 'app' ? 'niveaux' : 'apps';
+    const prog = total > 0 ? count + '/' + total + ' ' + label : count + ' ' + label;
+    html += `<div style="background:rgba(34,214,138,0.08);border:1px solid rgba(34,214,138,0.3);border-radius:12px;padding:14px;margin-bottom:16px;display:flex;justify-content:space-around;text-align:center;flex-wrap:wrap;gap:8px;">
+      <div><div style="font-size:1.2rem;font-weight:800;color:var(--accent);">#${me.rang}</div><div style="font-size:0.68rem;color:var(--text2);">RANG</div></div>
+      <div><div style="font-size:1.2rem;font-weight:800;">${me.totalPoints}</div><div style="font-size:0.68rem;color:var(--text2);">POINTS</div></div>
+      <div><div style="font-size:1.2rem;font-weight:800;color:${pct>=80?'var(--green)':pct>=50?'var(--orange)':'var(--red)'};">${pct}%</div><div style="font-size:0.68rem;color:var(--text2);">RÉUSSITE</div></div>
+      <div><div style="font-size:1.2rem;font-weight:800;color:var(--text2);">${prog}</div><div style="font-size:0.68rem;color:var(--text2);">PROGRESSION</div></div>
+    </div>`;
+  }
+
+  const medals = ['🥇','🥈','🥉'];
+  html += '<table style="width:100%;border-collapse:collapse;font-size:0.82rem;"><tr style="border-bottom:1px solid var(--border);"><th style="text-align:left;padding:8px 4px;color:var(--text2);font-size:0.7rem;font-family:Cinzel,serif;">#</th><th style="text-align:left;padding:8px 4px;color:var(--text2);font-size:0.7rem;font-family:Cinzel,serif;">Élève</th><th style="text-align:right;padding:8px 4px;color:var(--text2);font-size:0.7rem;font-family:Cinzel,serif;">Pts</th><th style="text-align:right;padding:8px 4px;color:var(--text2);font-size:0.7rem;font-family:Cinzel,serif;">%</th><th style="text-align:right;padding:8px 4px;color:var(--text2);font-size:0.7rem;font-family:Cinzel,serif;">Temps</th></tr>';
+
+  data.forEach(row => {
+    const r = row.rang || 0;
+    const name = row.email.split('@')[0].split(/[._-]/).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+    const pct = row.pct != null ? row.pct : 0;
+    const temps = row.totalTemps || row.totalTime || 0;
+    const isMe = row.email === myEmail;
+    const pctC = pct >= 80 ? 'var(--green)' : pct >= 50 ? 'var(--orange)' : 'var(--red)';
+    let tStr = '—';
+    if (temps > 0) { const m = Math.floor(temps / 60), s = temps % 60; tStr = m > 0 ? m + 'm' + String(s).padStart(2, '0') + 's' : s + 's'; }
+    html += `<tr style="border-bottom:1px solid rgba(255,255,255,0.03);background:${isMe ? 'rgba(34,214,138,0.08)' : 'transparent'};"><td style="padding:8px 4px;font-weight:700;">${r <= 3 ? medals[r - 1] : r}</td><td style="padding:8px 4px;${isMe ? 'font-weight:800;color:var(--accent);' : ''}">${name}</td><td style="padding:8px 4px;text-align:right;font-weight:700;color:var(--accent);">${row.totalPoints}</td><td style="padding:8px 4px;text-align:right;font-weight:700;color:${pctC};">${pct}%</td><td style="padding:8px 4px;text-align:right;color:var(--text2);font-family:'Space Mono',monospace;font-size:0.75rem;">${tStr}</td></tr>`;
+  });
+  html += '</table>';
+  content.innerHTML = html;
+}
+
+// ============================================================
+// RESTART
+// ============================================================
+function restartGame() {
+  TRACKING.sessionId = new Date().toISOString();
+  APP.score = 0;
+  APP.maxScore = 0;
+  APP.completedExercises = [];
+  APP.completed = new Set();
+  APP.exerciseTimes = {};
+  APP.exerciseScores = {};
+  APP.scoreBeforeExercise = 0;
+  APP.globalTimerStart = Date.now();
+
+  // Reset quiz/activity containers
+  document.getElementById('quiz1Container').style.display = 'block';
+  document.getElementById('quiz1Complete').style.display = 'none';
+  document.getElementById('activity2Container').style.display = 'block';
+  document.getElementById('activity2Complete').style.display = 'none';
+  document.getElementById('activity3Container').style.display = 'block';
+  document.getElementById('activity3Complete').style.display = 'none';
+
+  initQuiz1();
+  initActivity2();
+  initActivity3();
+  goToExercise(0);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+function init() {
+  renderNav();
+  initQuiz1();
+  initActivity2();
+  initActivity3();
+
+  // Watch for screen 7
+  const observer = new MutationObserver(() => {
+    if (document.getElementById('screen7').classList.contains('active')) {
+      showFinalScreen();
+    }
+  });
+  observer.observe(document.getElementById('screen7'), { attributes: true, attributeFilter: ['class'] });
+
+  showEmailModal();
+}
+
+init();
+</script>
+</body>
+</html>
