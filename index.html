@@ -330,6 +330,9 @@ body{
   .lesson-card h2{font-size:1.2rem;}
   .match-grid{grid-template-columns:1fr;}
   .compare-table{font-size:0.8rem;}
+  .nav-dot{width:28px;height:28px;font-size:0.6rem;}
+  .nav-dot.completed::after{width:11px;height:11px;font-size:0.45rem;}
+  .nav-bar{gap:4px;padding:8px 10px;}
 }
 </style>
 </head>
@@ -364,7 +367,7 @@ body{
   <div class="progress-bar-container">
     <div class="progress-bar-fill" id="globalProgress" style="width:0%"></div>
   </div>
-  <div class="progress-text" id="globalProgressText">0 / 3 niveaux complétés</div>
+  <div class="progress-text" id="globalProgressText">0 / 5 niveaux complétés</div>
 
   <div class="level-list" id="levelList"></div>
 
@@ -568,16 +571,210 @@ body{
       <div style="font-size:3rem;">🏆</div>
       <h2>Niveau III accompli !</h2>
       <p id="activity3Score" style="color:var(--text2);margin-top:8px;"></p>
-      <button class="btn-next" onclick="goToExercise(7)">Voir les résultats ➜</button>
+      <button class="btn-next" onclick="goToExercise(7)">Niveau suivant ➜</button>
     </div>
   </div>
 </div>
 </div>
 
 <!-- =============================== -->
-<!-- SCREEN 7: RÉSULTATS FINAUX -->
+<!-- SCREEN 7: NIVEAU 4 — LES TYPES DE FAUTES (Leçon) -->
 <!-- =============================== -->
 <div class="screen" id="screen7">
+<div class="lesson-card">
+  <div class="emoji-icon">⚠️</div>
+  <h2>Niveau IV — Les types de fautes du travailleur</h2>
+  <div class="meander" style="margin-bottom:20px;"></div>
+
+  <h3>📖 L'article 18 de la loi du 3 juillet 1978</h3>
+  <p>En droit social belge, le <span class="key-concept">travailleur</span> est protégé lorsqu'il commet une erreur dans l'exécution de son contrat de travail. L'article 18 de la loi du 3 juillet 1978 sur les contrats de travail prévoit que <strong>la responsabilité du travailleur envers son employeur ne peut être engagée que dans trois cas précis</strong>.</p>
+
+  <div class="highlight">
+    <strong>Principe fondamental :</strong> Une faute légère isolée (occasionnelle) <strong>ne suffit jamais</strong> à engager la responsabilité du travailleur envers son employeur. C'est une protection essentielle du droit du travail belge.
+  </div>
+
+  <h3>🔴 1. Le dol — la faute intentionnelle</h3>
+  <p>Le <span class="key-concept">dol</span> est une faute <strong>intentionnelle</strong> : l'auteur <em>veut</em> causer le dommage. Il agit volontairement et en connaissance de cause pour nuire à son employeur.</p>
+
+  <div class="example">
+    <div class="example-title">📋 Exemple</div>
+    <p>Un employé <strong>détourne volontairement de l'argent</strong> de la caisse de l'entreprise. Il sait qu'il cause un préjudice et c'est exactement son intention.</p>
+  </div>
+
+  <h3>🟠 2. La faute lourde — la négligence inexcusable</h3>
+  <p>La <span class="key-concept">faute lourde</span> est une négligence <strong>tellement grossière</strong> qu'elle est inexcusable, mais <em>sans intention de nuire</em>. La personne n'a pas voulu causer le dommage, mais son comportement est tellement négligent qu'il dépasse tout ce qu'on peut tolérer.</p>
+
+  <div class="example">
+    <div class="example-title">📋 Exemple</div>
+    <p>Un comptable <strong>oublie de déclarer la TVA pendant plusieurs trimestres</strong> sans jamais vérifier. Il n'a pas voulu nuire à l'entreprise, mais sa négligence est tellement grave qu'elle est inexcusable.</p>
+  </div>
+
+  <h3>🟡 3. La faute légère occasionnelle — l'erreur humaine pardonnable</h3>
+  <p>La <span class="key-concept">faute légère occasionnelle</span> est une erreur ponctuelle qu'une personne normalement prudente aurait pu éviter, mais qui reste <strong>humainement compréhensible</strong>. C'est le type d'erreur que tout le monde peut commettre.</p>
+
+  <div class="warn">
+    <div class="warn-title">💡 Point crucial</div>
+    <p>La faute légère occasionnelle <strong>n'engage PAS</strong> la responsabilité du travailleur envers son employeur. L'employeur ne peut pas demander de dédommagement pour ce type de faute.</p>
+  </div>
+
+  <div class="example">
+    <div class="example-title">📋 Exemple</div>
+    <p>Un employé <strong>encode une seule fois un mauvais numéro de compte</strong> lors d'un virement. C'est une erreur, mais elle est isolée et compréhensible.</p>
+  </div>
+
+  <h3>🔁 4. La faute légère habituelle — la répétition qui change tout</h3>
+  <p>La <span class="key-concept">faute légère habituelle</span>, ce sont des fautes légères en soi banales, mais qui <strong>se répètent à tel point</strong> qu'elles révèlent un manque constant de soin et de rigueur. C'est la <em>répétition</em> qui transforme des erreurs « pardonnables » en un comportement fautif engageant la responsabilité du travailleur.</p>
+
+  <div class="example">
+    <div class="example-title">📋 Exemple</div>
+    <p>Ce même employé <strong>se trompe régulièrement de numéro de compte, mois après mois</strong>, malgré les remarques de son supérieur. Chaque erreur isolée serait excusable, mais leur accumulation démontre une <strong>négligence persistante</strong>.</p>
+  </div>
+
+  <h3>📊 Tableau récapitulatif</h3>
+  <table class="compare-table">
+    <tr><th>Type de faute</th><th>Intention ?</th><th>Responsabilité ?</th></tr>
+    <tr><td style="font-weight:600;color:var(--red);">🔴 Dol</td><td>Oui, volontaire</td><td><strong>Oui</strong></td></tr>
+    <tr><td style="font-weight:600;color:var(--orange);">🟠 Faute lourde</td><td>Non, mais inexcusable</td><td><strong>Oui</strong></td></tr>
+    <tr><td style="font-weight:600;color:var(--green);">🟡 Faute légère occasionnelle</td><td>Non</td><td><strong>Non</strong></td></tr>
+    <tr><td style="font-weight:600;color:var(--gold);">🔁 Faute légère habituelle</td><td>Non, mais répétée</td><td><strong>Oui</strong></td></tr>
+  </table>
+
+  <div class="highlight">
+    <strong>En résumé :</strong> L'article 18 protège le travailleur. Sa responsabilité ne peut être engagée que pour le <strong>dol</strong>, la <strong>faute lourde</strong> ou la <strong>faute légère habituelle</strong>. Une faute légère isolée ne suffit <strong>jamais</strong>.
+  </div>
+
+  <div style="text-align:center;margin-top:24px;">
+    <button class="btn-next" onclick="goToExercise(8)">Passer aux épreuves ➜</button>
+  </div>
+</div>
+</div>
+
+<!-- =============================== -->
+<!-- SCREEN 8: NIVEAU 4 — ÉPREUVE TYPES DE FAUTES -->
+<!-- =============================== -->
+<div class="screen" id="screen8">
+<div class="lesson-card">
+  <div class="emoji-icon">⚖️</div>
+  <h2>Épreuve IV — Les types de fautes</h2>
+  <div class="meander" style="margin-bottom:20px;"></div>
+
+  <div id="activity4Container"></div>
+
+  <div id="activity4Complete" style="display:none;">
+    <div class="level-complete-card">
+      <div style="font-size:3rem;">🏆</div>
+      <h2>Niveau IV accompli !</h2>
+      <p id="activity4Score" style="color:var(--text2);margin-top:8px;"></p>
+      <button class="btn-next" onclick="goToExercise(9)">Niveau suivant ➜</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- =============================== -->
+<!-- SCREEN 9: NIVEAU 5 — ABSENCE MALADIE ET SALAIRE GARANTI (Leçon) -->
+<!-- =============================== -->
+<div class="screen" id="screen9">
+<div class="lesson-card">
+  <div class="emoji-icon">🏥</div>
+  <h2>Niveau V — Absence pour maladie et salaire garanti</h2>
+  <div class="meander" style="margin-bottom:20px;"></div>
+
+  <h3>📖 Article 22 du règlement de travail</h3>
+  <p>Lorsqu'un travailleur tombe malade, il a droit au <span class="key-concept">salaire garanti</span> : son employeur continue à le payer pendant une certaine période. Mais ce droit est soumis à des conditions strictes.</p>
+
+  <h3>📞 Les obligations du travailleur malade</h3>
+  <p><strong>1. Avertir l'employeur</strong> dès le début du premier jour de maladie (au besoin par téléphone), en indiquant s'il peut se déplacer ou non.</p>
+  <p><strong>2. Fournir un certificat médical</strong> dans les <span class="key-concept">48 heures</span> du début de l'incapacité, indiquant la durée probable.</p>
+
+  <div class="highlight">
+    <strong>🆕 Depuis 2022 :</strong> Le certificat n'est plus obligatoire pour le <strong>premier jour d'absence</strong> (maximum 3 fois par an), sauf disposition contraire dans les PME de moins de 50 travailleurs.
+  </div>
+
+  <div class="warn">
+    <div class="warn-title">⚠️ Sanction en cas de retard</div>
+    <p>Le salaire garanti est <strong>refusé</strong> pour les jours d'incapacité <strong>antérieurs</strong> à la remise ou à l'envoi tardif du certificat. D'où l'importance d'envoyer le certificat à temps !</p>
+  </div>
+
+  <h3>🔄 En cas de prolongation</h3>
+  <p>Si l'incapacité se prolonge, le travailleur doit fournir <strong>sans délai</strong> un nouveau certificat médical indiquant la durée probable de la prolongation.</p>
+
+  <h3>⏱️ La règle des 14 jours — le point crucial</h3>
+  <p>Voici la règle la plus importante à comprendre :</p>
+
+  <div class="highlight">
+    <strong>Règle :</strong> Lorsqu'une <strong>nouvelle incapacité</strong> survient dans les <span class="key-concept">14 jours calendrier</span> qui suivent la fin de la période d'incapacité précédente, le certificat médical doit <strong>obligatoirement mentionner</strong> si l'incapacité est due à une <strong>nouvelle maladie</strong> ou non.
+  </div>
+
+  <p><strong>À défaut de cette mention</strong>, il sera <em>présumé</em> que les deux incapacités proviennent de la <strong>même maladie</strong>. Et c'est là que les conséquences sont lourdes !</p>
+
+  <h3>💰 Pourquoi c'est si important ? Le passage à la mutuelle</h3>
+  <p>L'employeur paie le salaire garanti pendant <strong>1 mois</strong> (30 jours calendrier) de maladie. Au-delà, c'est la <span class="key-concept">mutuelle</span> qui prend le relais, avec une <strong>indemnité réduite</strong> (environ 60 % du salaire brut plafonné).</p>
+
+  <div class="warn">
+    <div class="warn-title">⚠️ Le piège du cumul</div>
+    <p>Si les deux périodes d'incapacité sont considérées comme la <strong>même maladie</strong>, les jours de maladie <strong>se cumulent</strong>. Le travailleur atteint donc plus rapidement le seuil d'un mois et passe plus vite à la mutuelle avec une indemnité réduite.</p>
+  </div>
+
+  <h3>📊 Scénario illustratif</h3>
+  <div class="example">
+    <div class="example-title">📋 Scénario A — Même maladie (cumul)</div>
+    <p>Sophie est en incapacité du <strong>1er au 20 mars</strong> (20 jours) pour un problème de dos. Elle reprend le travail le 21 mars. Le <strong>28 mars</strong> (8 jours après la fin), elle retombe en incapacité. Son certificat <strong>ne mentionne pas</strong> qu'il s'agit d'une nouvelle maladie.</p>
+    <p>➜ <strong>Conséquence :</strong> Les jours se cumulent ! Sophie a déjà 20 jours. Au bout de 10 jours supplémentaires, elle atteint 30 jours et <strong>passe sur la mutuelle</strong>.</p>
+  </div>
+
+  <div class="example">
+    <div class="example-title">📋 Scénario B — Nouvelle maladie (pas de cumul)</div>
+    <p>Le même cas, mais cette fois Sophie fournit un certificat mentionnant que c'est une <strong>nouvelle maladie</strong> (une grippe, par exemple).</p>
+    <p>➜ <strong>Conséquence :</strong> Le compteur repart à zéro ! Sophie bénéficie d'un <strong>nouveau mois de salaire garanti</strong> pour cette nouvelle maladie.</p>
+  </div>
+
+  <div class="example">
+    <div class="example-title">📋 Scénario C — Au-delà des 14 jours</div>
+    <p>Marc est en incapacité du <strong>1er au 15 février</strong>. Il reprend le travail et retombe malade le <strong>10 mars</strong> (23 jours après la fin de sa première incapacité).</p>
+    <p>➜ <strong>Conséquence :</strong> Comme il s'est écoulé <strong>plus de 14 jours</strong> entre les deux périodes, la question du cumul ne se pose pas. Le compteur repart à zéro automatiquement, quelle que soit la maladie.</p>
+  </div>
+
+  <h3>📊 Tableau résumé</h3>
+  <table class="compare-table">
+    <tr><th>Situation</th><th>Cumul ?</th><th>Conséquence</th></tr>
+    <tr><td>Rechute &lt; 14 jours + <strong>même maladie</strong> (ou pas de mention)</td><td style="color:var(--red);font-weight:700;">Oui</td><td>Les jours s'additionnent → passage mutuelle plus rapide</td></tr>
+    <tr><td>Rechute &lt; 14 jours + mention <strong>« nouvelle maladie »</strong></td><td style="color:var(--green);font-weight:700;">Non</td><td>Nouveau compteur → nouveau mois de salaire garanti</td></tr>
+    <tr><td>Rechute <strong>≥ 14 jours</strong> après la fin</td><td style="color:var(--green);font-weight:700;">Non</td><td>Toujours un nouveau compteur, quelle que soit la maladie</td></tr>
+  </table>
+
+  <div style="text-align:center;margin-top:24px;">
+    <button class="btn-next" onclick="goToExercise(10)">Passer aux épreuves ➜</button>
+  </div>
+</div>
+</div>
+
+<!-- =============================== -->
+<!-- SCREEN 10: NIVEAU 5 — ÉPREUVE ABSENCE MALADIE -->
+<!-- =============================== -->
+<div class="screen" id="screen10">
+<div class="lesson-card">
+  <div class="emoji-icon">🩺</div>
+  <h2>Épreuve V — Absence pour maladie</h2>
+  <div class="meander" style="margin-bottom:20px;"></div>
+
+  <div id="activity5Container"></div>
+
+  <div id="activity5Complete" style="display:none;">
+    <div class="level-complete-card">
+      <div style="font-size:3rem;">🏆</div>
+      <h2>Niveau V accompli !</h2>
+      <p id="activity5Score" style="color:var(--text2);margin-top:8px;"></p>
+      <button class="btn-next" onclick="goToExercise(11)">Voir les résultats ➜</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- =============================== -->
+<!-- SCREEN 11: RÉSULTATS FINAUX -->
+<!-- =============================== -->
+<div class="screen" id="screen11">
 <div class="final-screen">
   <div class="final-laurel">🏛️</div>
   <h1 style="font-family:'Cinzel',serif;color:var(--gold);font-size:1.8rem;margin-bottom:8px;">Parcours accompli !</h1>
@@ -653,13 +850,19 @@ const EXERCISES = [
   { title: "Épreuve II — Mois travaillés & payés", maxPoints: 40 },
   { title: "Leçon III — Ouvriers vs Employés", maxPoints: 0 },
   { title: "Épreuve III — Ouvriers vs Employés", maxPoints: 40 },
+  { title: "Leçon IV — Les types de fautes", maxPoints: 0 },
+  { title: "Épreuve IV — Les types de fautes", maxPoints: 50 },
+  { title: "Leçon V — Absence maladie", maxPoints: 0 },
+  { title: "Épreuve V — Absence maladie", maxPoints: 50 },
   { title: "Résultats finaux", maxPoints: 0 }
 ];
 
 const LEVELS = [
   { name: "La Jurisprudence", icon: "📜", screens: [1,2] },
   { name: "Mois travaillés & payés", icon: "📊", screens: [3,4] },
-  { name: "Ouvriers vs Employés", icon: "👷", screens: [5,6] }
+  { name: "Ouvriers vs Employés", icon: "👷", screens: [5,6] },
+  { name: "Les types de fautes", icon: "⚠️", screens: [7,8] },
+  { name: "Absence maladie & salaire garanti", icon: "🏥", screens: [9,10] }
 ];
 
 // ============================================================
@@ -667,7 +870,7 @@ const LEVELS = [
 // ============================================================
 const TRACKING = {
   appName: "Thémis — Droit Social",
-  totalNiveaux: 3,
+  totalNiveaux: 5,
   sessionId: null,
   scriptUrl: "https://script.google.com/macros/s/AKfycbx9bRMVuHU2mgFLii1KcQXD3LdZahnDH1rf1cWv9RuDvQAt0l3VtLtxzmbH7MtpJWRjfA/exec"
 };
@@ -678,8 +881,8 @@ const TRACKING = {
 function renderNav() {
   const nav = document.getElementById('navBar');
   nav.innerHTML = '';
-  const labels = ['🏠','I','①','II','②','III','③','🏁'];
-  for (let i = 0; i < 8; i++) {
+  const labels = ['🏠','I','①','II','②','III','③','IV','④','V','⑤','🏁'];
+  for (let i = 0; i < 12; i++) {
     const dot = document.createElement('div');
     dot.className = 'nav-dot';
     const isLocked = i >= 2 && !canAccess(i);
@@ -694,14 +897,16 @@ function renderNav() {
 
 function canAccess(idx) {
   if (idx <= 1) return true;
-  // Screens come in pairs: lesson (odd) + exercise (even)
-  // To access screen N, the previous exercise screen must be completed
-  if (idx === 2) return true; // Quiz 1 accessible after lesson 1
-  if (idx === 3) return APP.completed.has(2); // Lesson 2 needs quiz 1 done
-  if (idx === 4) return APP.completed.has(2); // Quiz 2 needs quiz 1 done
-  if (idx === 5) return APP.completed.has(4); // Lesson 3 needs quiz 2 done
-  if (idx === 6) return APP.completed.has(4); // Quiz 3 needs quiz 2 done
-  if (idx === 7) return APP.completed.has(6); // Final needs quiz 3 done
+  if (idx === 2) return true;
+  if (idx === 3) return APP.completed.has(2);
+  if (idx === 4) return APP.completed.has(2);
+  if (idx === 5) return APP.completed.has(4);
+  if (idx === 6) return APP.completed.has(4);
+  if (idx === 7) return APP.completed.has(6);
+  if (idx === 8) return APP.completed.has(6);
+  if (idx === 9) return APP.completed.has(8);
+  if (idx === 10) return APP.completed.has(8);
+  if (idx === 11) return APP.completed.has(10);
   return false;
 }
 
@@ -715,7 +920,7 @@ function goToExercise(idx) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 
   // Start timer for exercise screens
-  if ([2,4,6].includes(idx) && !APP.completedExercises.includes(idx)) {
+  if ([2,4,6,8,10].includes(idx) && !APP.completedExercises.includes(idx)) {
     startExerciseTimer(idx);
   }
 }
@@ -747,9 +952,9 @@ function updateWelcomeScreen() {
     list.appendChild(div);
   });
 
-  const done = [2,4,6].filter(i => APP.completed.has(i)).length;
-  document.getElementById('globalProgress').style.width = (done / 3 * 100) + '%';
-  document.getElementById('globalProgressText').textContent = `${done} / 3 niveaux complétés`;
+  const done = [2,4,6,8,10].filter(i => APP.completed.has(i)).length;
+  document.getElementById('globalProgress').style.width = (done / 5 * 100) + '%';
+  document.getElementById('globalProgressText').textContent = `${done} / 5 niveaux complétés`;
 }
 
 // ============================================================
@@ -1175,6 +1380,546 @@ function initActivity3() {
 }
 
 // ============================================================
+// ACTIVITY 4 — TYPES DE FAUTES (Classement + QCM + scénarios)
+// ============================================================
+function initActivity4() {
+  const container = document.getElementById('activity4Container');
+  let phase = 0;
+  let totalScore = 0;
+  const maxScore = 50;
+
+  function renderPhase() {
+    if (phase === 0) renderSortFautes();
+    else if (phase === 1) renderQuizFautes();
+    else if (phase === 2) renderScenariosFautes();
+    else finishActivity4(totalScore, maxScore);
+  }
+
+  // Phase 1: Classer des situations dans le bon type de faute
+  function renderSortFautes() {
+    const situations = [
+      { text: "Un caissier vole volontairement 200 € dans la caisse", answer: "dol", label: "🔴 Dol" },
+      { text: "Un comptable ne vérifie jamais les déclarations TVA pendant 6 mois", answer: "lourde", label: "🟠 Faute lourde" },
+      { text: "Un employé encode un mauvais montant une seule fois par distraction", answer: "legere_occ", label: "🟡 Faute légère occasionnelle" },
+      { text: "Un travailleur se trompe de compte bancaire chaque mois depuis un an malgré les rappels", answer: "legere_hab", label: "🔁 Faute légère habituelle" },
+      { text: "Un magasinier détruit exprès du matériel pour se venger de son chef", answer: "dol", label: "🔴 Dol" },
+      { text: "Un secrétaire oublie une seule fois d'envoyer un courrier recommandé important", answer: "legere_occ", label: "🟡 Faute légère occasionnelle" },
+      { text: "Un chauffeur-livreur brûle systématiquement des feux rouges malgré plusieurs avertissements", answer: "legere_hab", label: "🔁 Faute légère habituelle" },
+      { text: "Un responsable laisse la porte du coffre-fort ouverte toute la nuit sans vérifier", answer: "lourde", label: "🟠 Faute lourde" }
+    ];
+
+    const shuffled = situations.sort(() => Math.random() - 0.5);
+    let current = 0;
+    let sortScore = 0;
+    let attempts = {};
+
+    function renderSituation() {
+      if (current >= shuffled.length) {
+        totalScore += sortScore;
+        container.innerHTML = '<div class="quiz-feedback show correct" style="text-align:center;">✅ Classement terminé ! ' + sortScore + '/20 points<br><em>Passons aux questions…</em></div>';
+        setTimeout(() => { phase = 1; renderPhase(); }, 2000);
+        return;
+      }
+
+      attempts[current] = 0;
+      const s = shuffled[current];
+      let html = '<p style="color:var(--text2);font-style:italic;margin-bottom:12px;">Classe chaque situation dans le bon type de faute :</p>';
+      html += '<div style="text-align:center;font-size:0.8rem;color:var(--text3);margin-bottom:8px;">' + (current + 1) + ' / ' + shuffled.length + '</div>';
+      html += '<div style="background:var(--card2);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin:16px 0;text-align:center;font-size:1.05rem;line-height:1.5;">' + s.text + '</div>';
+      html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">';
+      html += '<button class="btn-secondary" style="font-size:0.85rem;" onclick="sortFaute(\'dol\')">🔴 Dol</button>';
+      html += '<button class="btn-secondary" style="font-size:0.85rem;" onclick="sortFaute(\'lourde\')">🟠 Faute lourde</button>';
+      html += '<button class="btn-secondary" style="font-size:0.85rem;" onclick="sortFaute(\'legere_occ\')">🟡 Légère occasion.</button>';
+      html += '<button class="btn-secondary" style="font-size:0.85rem;" onclick="sortFaute(\'legere_hab\')">🔁 Légère habituelle</button>';
+      html += '</div>';
+      html += '<div id="sortFauteFb" class="quiz-feedback" style="margin-top:12px;"></div>';
+      html += '<div id="sortFauteNext" style="text-align:center;display:none;margin-top:12px;"><button class="btn-next" onclick="nextSortFaute()">Suivant ➜</button></div>';
+      container.innerHTML = html;
+    }
+
+    window.sortFaute = function(answer) {
+      const correct = shuffled[current].answer;
+      const label = shuffled[current].label;
+      const fb = document.getElementById('sortFauteFb');
+      attempts[current]++;
+
+      if (answer === correct) {
+        const btns = container.querySelectorAll('.btn-secondary');
+        btns.forEach(b => { b.onclick = null; b.style.opacity = '0.5'; });
+        if (attempts[current] === 1) {
+          sortScore += 2.5;
+          fb.className = 'quiz-feedback show correct';
+          fb.innerHTML = '✅ Correct du premier coup ! C\'est bien un(e) ' + label + '.';
+        } else {
+          fb.className = 'quiz-feedback show correct';
+          fb.innerHTML = '✅ Correct ! C\'est bien un(e) ' + label + '.';
+        }
+        document.getElementById('sortFauteNext').style.display = 'block';
+      } else {
+        if (attempts[current] === 1) {
+          fb.className = 'quiz-feedback show wrong';
+          fb.innerHTML = '❌ Ce n\'est pas ça. Réfléchis : y a-t-il une intention de nuire ? Est-ce un comportement répété ou isolé ? Est-ce une négligence grossière ? Essaie encore !';
+        } else {
+          const btns = container.querySelectorAll('.btn-secondary');
+          btns.forEach(b => { b.onclick = null; b.style.opacity = '0.5'; });
+          fb.className = 'quiz-feedback show wrong';
+          fb.innerHTML = '👁 La bonne réponse était : <strong>' + label + '</strong>.';
+          document.getElementById('sortFauteNext').style.display = 'block';
+        }
+      }
+    };
+
+    window.nextSortFaute = function() { current++; renderSituation(); };
+    renderSituation();
+  }
+
+  // Phase 2: QCM sur l'article 18
+  function renderQuizFautes() {
+    const questions = [
+      {
+        q: "Selon l'article 18, dans combien de cas la responsabilité du travailleur peut-elle être engagée envers son employeur ?",
+        options: ["1 seul cas", "2 cas", "3 cas", "4 cas"],
+        correct: 2,
+        fb: "L'article 18 prévoit 3 cas : le dol, la faute lourde et la faute légère habituelle.",
+        hint: "Rappelle-toi : une faute légère occasionnelle ne compte PAS parmi les cas qui engagent la responsabilité…"
+      },
+      {
+        q: "Quelle est la différence fondamentale entre le dol et la faute lourde ?",
+        options: [
+          "Le dol concerne l'argent, la faute lourde concerne le matériel",
+          "Le dol est intentionnel, la faute lourde est une négligence inexcusable sans intention",
+          "Le dol est moins grave que la faute lourde",
+          "Il n'y a pas de différence, ce sont des synonymes"
+        ],
+        correct: 1,
+        fb: "Le dol implique l'intention de nuire (volonté de causer le dommage), tandis que la faute lourde est une négligence tellement grossière qu'elle est inexcusable, mais sans intention de nuire.",
+        hint: "Pense à la notion d'intention : l'un des deux implique que la personne VEUT causer le dommage…"
+      },
+      {
+        q: "Un travailleur commet une seule erreur de frappe dans un virement. L'employeur peut-il retenir le montant sur son salaire ?",
+        options: [
+          "Oui, toute erreur engage la responsabilité",
+          "Non, c'est une faute légère occasionnelle qui ne peut pas engager sa responsabilité",
+          "Oui, si l'erreur dépasse 100 €",
+          "Non, mais uniquement si le travailleur s'excuse"
+        ],
+        correct: 1,
+        fb: "Une faute légère occasionnelle ne suffit jamais à engager la responsabilité du travailleur. L'article 18 le protège dans ce cas.",
+        hint: "Rappelle-toi le principe fondamental de l'article 18 concernant les fautes légères isolées…"
+      }
+    ];
+
+    let cq = 0;
+    let qScore = 0;
+    let qAttempts = {};
+
+    function renderCQ() {
+      if (cq >= questions.length) {
+        totalScore += qScore;
+        phase = 2;
+        renderPhase();
+        return;
+      }
+      qAttempts[cq] = 0;
+      const q = questions[cq];
+      let html = '<div class="quiz-question">' + (cq + 1) + '/' + questions.length + ' — ' + q.q + '</div>';
+      q.options.forEach((opt, i) => {
+        html += '<button class="quiz-option" onclick="ansA4(this,' + i + ',' + q.correct + ')">' + opt + '</button>';
+      });
+      html += '<div class="quiz-feedback" id="a4fb"></div>';
+      html += '<div id="a4next" style="text-align:center;display:none;margin-top:12px;"><button class="btn-next" onclick="nextA4()">Suivant ➜</button></div>';
+      container.innerHTML = html;
+    }
+
+    window.ansA4 = function(btn, idx, correct) {
+      qAttempts[cq]++;
+      const fb = document.getElementById('a4fb');
+
+      if (idx === correct) {
+        const btns = container.querySelectorAll('.quiz-option');
+        btns.forEach(b => { b.classList.add('disabled'); b.onclick = null; });
+        btn.classList.add('correct');
+        if (qAttempts[cq] === 1) {
+          qScore += 5;
+          fb.className = 'quiz-feedback show correct';
+          fb.innerHTML = '✅ ' + questions[cq].fb;
+        } else {
+          fb.className = 'quiz-feedback show correct';
+          fb.innerHTML = '✅ ' + questions[cq].fb;
+        }
+        document.getElementById('a4next').style.display = 'block';
+      } else {
+        if (qAttempts[cq] === 1) {
+          btn.classList.add('wrong');
+          setTimeout(() => btn.classList.remove('wrong'), 800);
+          fb.className = 'quiz-feedback show wrong';
+          fb.innerHTML = '💡 ' + questions[cq].hint;
+        } else {
+          const btns = container.querySelectorAll('.quiz-option');
+          btns.forEach(b => { b.classList.add('disabled'); b.onclick = null; });
+          btn.classList.add('wrong');
+          btns[correct].classList.add('correct');
+          fb.className = 'quiz-feedback show wrong';
+          fb.innerHTML = '👁 ' + questions[cq].fb;
+          document.getElementById('a4next').style.display = 'block';
+        }
+      }
+    };
+
+    window.nextA4 = function() { cq++; renderCQ(); };
+    renderCQ();
+  }
+
+  // Phase 3: Scénarios Vrai/Faux
+  function renderScenariosFautes() {
+    const scenarios = [
+      {
+        q: "Marc détourne volontairement des fonds de l'entreprise. Il commet un dol.",
+        correct: true,
+        fb: "C'est bien un dol : il y a une intention délibérée de causer un préjudice à l'employeur."
+      },
+      {
+        q: "Julie oublie une seule fois de fermer le coffre. L'employeur peut retenir les pertes sur son salaire.",
+        correct: false,
+        fb: "Non ! C'est une faute légère occasionnelle. L'article 18 protège le travailleur : une seule erreur ne suffit pas."
+      },
+      {
+        q: "Un comptable ne contrôle jamais ses écritures pendant 8 mois. C'est une faute légère occasionnelle.",
+        correct: false,
+        fb: "Non, une telle négligence prolongée et grossière est une faute lourde : c'est inexcusable, même sans intention."
+      },
+      {
+        q: "Pierre fait des petites erreurs d'encodage chaque semaine depuis un an, malgré les rappels. Sa responsabilité peut être engagée.",
+        correct: true,
+        fb: "Oui, c'est une faute légère habituelle. La répétition constante des erreurs, malgré les avertissements, engage sa responsabilité."
+      },
+      {
+        q: "L'article 18 protège le travailleur en limitant les cas où sa responsabilité peut être engagée à 3 situations.",
+        correct: true,
+        fb: "Exact : dol, faute lourde et faute légère habituelle sont les 3 seuls cas où la responsabilité du travailleur est engagée."
+      }
+    ];
+
+    let cq = 0;
+    let sScore = 0;
+
+    function renderSc() {
+      if (cq >= scenarios.length) {
+        totalScore += sScore;
+        phase = 3;
+        renderPhase();
+        return;
+      }
+      const s = scenarios[cq];
+      let html = '<div class="quiz-question">' + (cq + 1) + '/' + scenarios.length + ' — Vrai ou Faux ?</div>';
+      html += '<div style="background:var(--card2);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin:16px 0;font-size:1.05rem;line-height:1.5;font-style:italic;">' + s.q + '</div>';
+      html += '<div style="display:flex;gap:12px;justify-content:center;">';
+      html += '<button class="btn-secondary" style="flex:1;max-width:200px;font-size:1rem;" onclick="ansSc4(true)">✅ Vrai</button>';
+      html += '<button class="btn-secondary" style="flex:1;max-width:200px;font-size:1rem;" onclick="ansSc4(false)">❌ Faux</button>';
+      html += '</div>';
+      html += '<div id="sc4fb" class="quiz-feedback" style="margin-top:12px;"></div>';
+      html += '<div id="sc4next" style="text-align:center;display:none;margin-top:12px;"><button class="btn-next" onclick="nextSc4()">Suivant ➜</button></div>';
+      container.innerHTML = html;
+    }
+
+    window.ansSc4 = function(answer) {
+      const correct = scenarios[cq].correct;
+      const fb = document.getElementById('sc4fb');
+      const btns = container.querySelectorAll('.btn-secondary');
+      btns.forEach(b => b.onclick = null);
+
+      if (answer === correct) {
+        sScore += 3;
+        fb.className = 'quiz-feedback show correct';
+        fb.innerHTML = '✅ ' + scenarios[cq].fb;
+      } else {
+        fb.className = 'quiz-feedback show wrong';
+        fb.innerHTML = '❌ ' + scenarios[cq].fb;
+      }
+      document.getElementById('sc4next').style.display = 'block';
+    };
+
+    window.nextSc4 = function() { cq++; renderSc(); };
+    renderSc();
+  }
+
+  function finishActivity4(score, max) {
+    container.style.display = 'none';
+    document.getElementById('activity4Complete').style.display = 'block';
+    document.getElementById('activity4Score').textContent = score + ' / ' + max + ' points';
+    completeExercise(8, score, max);
+  }
+
+  renderPhase();
+}
+
+// ============================================================
+// ACTIVITY 5 — ABSENCE MALADIE & SALAIRE GARANTI (QCM + Scénarios)
+// ============================================================
+function initActivity5() {
+  const container = document.getElementById('activity5Container');
+  let phase = 0;
+  let totalScore = 0;
+  const maxScore = 50;
+
+  function renderPhase() {
+    if (phase === 0) renderQuizMaladie();
+    else if (phase === 1) renderScenariosMaladie();
+    else finishActivity5(totalScore, maxScore);
+  }
+
+  // Phase 1: QCM sur les obligations et le salaire garanti
+  function renderQuizMaladie() {
+    const questions = [
+      {
+        q: "Quand le travailleur malade doit-il avertir son employeur ?",
+        options: [
+          "Dans les 48 heures",
+          "Dès le début du premier jour de maladie",
+          "Avant la fin de la première semaine",
+          "Seulement s'il est absent plus de 3 jours"
+        ],
+        correct: 1,
+        fb: "Le travailleur doit avertir son employeur dès le début du premier jour de maladie, au besoin par téléphone.",
+        hint: "Relis la première obligation mentionnée dans l'article 22 : elle concerne le tout début de l'absence…"
+      },
+      {
+        q: "Dans quel délai le certificat médical doit-il être fourni à l'employeur ?",
+        options: [
+          "24 heures",
+          "48 heures",
+          "72 heures",
+          "1 semaine"
+        ],
+        correct: 1,
+        fb: "Le certificat médical doit être fourni dans les 48 heures du début de l'incapacité.",
+        hint: "C'est un délai court mais pas immédiat. Pense en termes de jours…"
+      },
+      {
+        q: "Depuis 2022, combien de fois par an un travailleur peut-il être absent un jour sans certificat ?",
+        options: [
+          "1 fois par an",
+          "2 fois par an",
+          "3 fois par an",
+          "Illimité"
+        ],
+        correct: 2,
+        fb: "Depuis 2022, le certificat n'est plus obligatoire pour le premier jour d'absence, maximum 3 fois par an (sauf dans les PME de moins de 50 travailleurs).",
+        hint: "C'est une règle récente (2022). Le nombre est compris entre 1 et 5…"
+      },
+      {
+        q: "Que se passe-t-il si le certificat médical est envoyé en retard ?",
+        options: [
+          "L'employeur doit quand même payer tout le salaire garanti",
+          "Le salaire garanti est refusé pour les jours antérieurs à l'envoi du certificat",
+          "Le travailleur est licencié automatiquement",
+          "Rien, le retard n'a aucune conséquence"
+        ],
+        correct: 1,
+        fb: "Le salaire garanti est refusé pour les jours d'incapacité antérieurs à la remise ou à l'envoi tardif du certificat. C'est une sanction financière importante !",
+        hint: "L'employeur ne va pas payer pour des jours où il n'avait aucune preuve de l'incapacité…"
+      },
+      {
+        q: "Pendant combien de temps l'employeur paie-t-il le salaire garanti en cas de maladie ?",
+        options: [
+          "2 semaines",
+          "3 semaines",
+          "1 mois (30 jours calendrier)",
+          "2 mois"
+        ],
+        correct: 2,
+        fb: "L'employeur paie le salaire garanti pendant 1 mois (30 jours calendrier). Au-delà, c'est la mutuelle qui prend le relais avec une indemnité réduite (≈ 60 % du brut plafonné).",
+        hint: "C'est une durée exprimée en mois. Un seul mois, pas plus…"
+      },
+      {
+        q: "Dans quel délai après la fin d'une incapacité la règle du cumul s'applique-t-elle si une nouvelle incapacité survient ?",
+        options: [
+          "7 jours calendrier",
+          "14 jours calendrier",
+          "30 jours calendrier",
+          "60 jours calendrier"
+        ],
+        correct: 1,
+        fb: "Si une nouvelle incapacité survient dans les 14 jours calendrier suivant la fin de la précédente, le certificat doit mentionner s'il s'agit d'une nouvelle maladie. Sinon, les périodes se cumulent.",
+        hint: "C'est un délai de 2 semaines exactement. Pense en jours calendrier…"
+      }
+    ];
+
+    let cq = 0;
+    let qScore = 0;
+    let qAttempts = {};
+
+    function renderCQ() {
+      if (cq >= questions.length) {
+        totalScore += qScore;
+        phase = 1;
+        renderPhase();
+        return;
+      }
+      qAttempts[cq] = 0;
+      const q = questions[cq];
+      let html = '<div class="quiz-question">' + (cq + 1) + '/' + questions.length + ' — ' + q.q + '</div>';
+      q.options.forEach((opt, i) => {
+        html += '<button class="quiz-option" onclick="ansA5(this,' + i + ',' + q.correct + ')">' + opt + '</button>';
+      });
+      html += '<div class="quiz-feedback" id="a5fb"></div>';
+      html += '<div id="a5next" style="text-align:center;display:none;margin-top:12px;"><button class="btn-next" onclick="nextA5()">Suivant ➜</button></div>';
+      container.innerHTML = html;
+    }
+
+    window.ansA5 = function(btn, idx, correct) {
+      qAttempts[cq]++;
+      const fb = document.getElementById('a5fb');
+
+      if (idx === correct) {
+        const btns = container.querySelectorAll('.quiz-option');
+        btns.forEach(b => { b.classList.add('disabled'); b.onclick = null; });
+        btn.classList.add('correct');
+        if (qAttempts[cq] === 1) {
+          qScore += 4;
+          fb.className = 'quiz-feedback show correct';
+          fb.innerHTML = '✅ ' + questions[cq].fb;
+        } else {
+          fb.className = 'quiz-feedback show correct';
+          fb.innerHTML = '✅ ' + questions[cq].fb;
+        }
+        document.getElementById('a5next').style.display = 'block';
+      } else {
+        if (qAttempts[cq] === 1) {
+          btn.classList.add('wrong');
+          setTimeout(() => btn.classList.remove('wrong'), 800);
+          fb.className = 'quiz-feedback show wrong';
+          fb.innerHTML = '💡 ' + questions[cq].hint;
+        } else {
+          const btns = container.querySelectorAll('.quiz-option');
+          btns.forEach(b => { b.classList.add('disabled'); b.onclick = null; });
+          btn.classList.add('wrong');
+          btns[correct].classList.add('correct');
+          fb.className = 'quiz-feedback show wrong';
+          fb.innerHTML = '👁 ' + questions[cq].fb;
+          document.getElementById('a5next').style.display = 'block';
+        }
+      }
+    };
+
+    window.nextA5 = function() { cq++; renderCQ(); };
+    renderCQ();
+  }
+
+  // Phase 2: Scénarios pratiques — le cœur de la compréhension
+  function renderScenariosMaladie() {
+    const scenarios = [
+      {
+        q: "Léa est malade du 1er au 18 mars (18 jours). Elle reprend le 19 mars. Le 25 mars (6 jours après la fin), elle retombe malade. Son certificat NE mentionne PAS qu'il s'agit d'une nouvelle maladie. Les jours vont-ils se cumuler ?",
+        correct: true,
+        fb: "Oui ! 6 jours < 14 jours calendrier, et le certificat ne mentionne pas de nouvelle maladie. Les jours se cumulent : Léa a déjà 18 jours. Après 12 jours supplémentaires, elle atteindra 30 jours et passera sur la mutuelle."
+      },
+      {
+        q: "Tom est malade du 5 au 25 janvier (21 jours). Il reprend le 26 janvier. Le 15 février (21 jours après la fin), il retombe malade. Les jours vont-ils se cumuler, même si c'est la même maladie ?",
+        correct: false,
+        fb: "Non ! 21 jours > 14 jours calendrier. Peu importe que ce soit la même maladie ou non : le délai de 14 jours est dépassé, donc le compteur repart automatiquement à zéro."
+      },
+      {
+        q: "Sarah est malade du 1er au 10 avril (10 jours). Elle reprend le 11 avril. Le 20 avril (9 jours après), elle retombe malade avec un certificat qui mentionne « nouvelle maladie (grippe) ». Le compteur repart-il à zéro ?",
+        correct: true,
+        fb: "Oui ! Même si c'est dans les 14 jours, le certificat mentionne explicitement une nouvelle maladie. Le compteur repart à zéro et Sarah bénéficie d'un nouveau mois de salaire garanti."
+      },
+      {
+        q: "Ahmed est malade du 1er au 28 février (28 jours). Il reprend le 1er mars. Le 10 mars (9 jours après), il retombe malade. Son certificat ne mentionne rien de particulier. Combien de jours lui reste-t-il avant la mutuelle ?",
+        options: ["30 jours (nouveau compteur)", "2 jours seulement", "14 jours", "Il est déjà à la mutuelle"],
+        correct: 1,
+        fb: "Seulement 2 jours ! Les jours se cumulent (9 jours < 14, pas de mention de nouvelle maladie). Ahmed a déjà 28 jours. Au bout de 2 jours supplémentaires, il atteint 30 et passe sur la mutuelle avec une indemnité réduite.",
+        type: "qcm"
+      },
+      {
+        q: "Emma doit fournir un certificat qui mentionne « nouvelle maladie ». Qui doit faire cette mention sur le certificat ?",
+        options: ["Emma elle-même", "Son employeur", "Son médecin traitant", "La mutuelle"],
+        correct: 2,
+        fb: "C'est le médecin traitant qui doit mentionner sur le certificat médical si l'incapacité est due à une nouvelle maladie. Le travailleur doit le signaler à son médecin pour que celui-ci l'indique.",
+        type: "qcm"
+      }
+    ];
+
+    let cq = 0;
+    let sScore = 0;
+
+    function renderSc() {
+      if (cq >= scenarios.length) {
+        totalScore += sScore;
+        phase = 2;
+        renderPhase();
+        return;
+      }
+      const s = scenarios[cq];
+      let html = '<div class="quiz-question">' + (cq + 1) + '/' + scenarios.length + ' — Scénario pratique</div>';
+      html += '<div style="background:var(--card2);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin:16px 0;font-size:1.02rem;line-height:1.6;">' + s.q + '</div>';
+
+      if (s.type === 'qcm') {
+        s.options.forEach((opt, i) => {
+          html += '<button class="quiz-option" onclick="ansSc5(this,' + i + ',' + s.correct + ')">' + opt + '</button>';
+        });
+      } else {
+        html += '<div style="display:flex;gap:12px;justify-content:center;">';
+        html += '<button class="btn-secondary" style="flex:1;max-width:200px;font-size:1rem;" onclick="ansSc5VF(true)">✅ Oui</button>';
+        html += '<button class="btn-secondary" style="flex:1;max-width:200px;font-size:1rem;" onclick="ansSc5VF(false)">❌ Non</button>';
+        html += '</div>';
+      }
+      html += '<div id="sc5fb" class="quiz-feedback" style="margin-top:12px;"></div>';
+      html += '<div id="sc5next" style="text-align:center;display:none;margin-top:12px;"><button class="btn-next" onclick="nextSc5()">Suivant ➜</button></div>';
+      container.innerHTML = html;
+    }
+
+    window.ansSc5VF = function(answer) {
+      const correct = scenarios[cq].correct;
+      const fb = document.getElementById('sc5fb');
+      const btns = container.querySelectorAll('.btn-secondary');
+      btns.forEach(b => b.onclick = null);
+
+      if (answer === correct) {
+        sScore += 5.2;
+        fb.className = 'quiz-feedback show correct';
+        fb.innerHTML = '✅ ' + scenarios[cq].fb;
+      } else {
+        fb.className = 'quiz-feedback show wrong';
+        fb.innerHTML = '❌ ' + scenarios[cq].fb;
+      }
+      document.getElementById('sc5next').style.display = 'block';
+    };
+
+    window.ansSc5 = function(btn, idx, correct) {
+      const btns = container.querySelectorAll('.quiz-option');
+      btns.forEach(b => { b.classList.add('disabled'); b.onclick = null; });
+      const fb = document.getElementById('sc5fb');
+
+      if (idx === correct) {
+        btn.classList.add('correct');
+        sScore += 5.2;
+        fb.className = 'quiz-feedback show correct';
+        fb.innerHTML = '✅ ' + scenarios[cq].fb;
+      } else {
+        btn.classList.add('wrong');
+        btns[correct].classList.add('correct');
+        fb.className = 'quiz-feedback show wrong';
+        fb.innerHTML = '❌ ' + scenarios[cq].fb;
+      }
+      document.getElementById('sc5next').style.display = 'block';
+    };
+
+    window.nextSc5 = function() { cq++; renderSc(); };
+    renderSc();
+  }
+
+  function finishActivity5(score, max) {
+    container.style.display = 'none';
+    document.getElementById('activity5Complete').style.display = 'block';
+    document.getElementById('activity5Score').textContent = Math.round(score) + ' / ' + max + ' points';
+    completeExercise(10, Math.round(score), max);
+  }
+
+  renderPhase();
+}
+
+// ============================================================
 // EXERCISE COMPLETION
 // ============================================================
 function completeExercise(idx, points, pointsMax) {
@@ -1210,7 +1955,9 @@ function showFinalScreen() {
   const levels = [
     { name: 'Jurisprudence', idx: 2 },
     { name: 'Mois travaillés & payés', idx: 4 },
-    { name: 'Ouvriers vs Employés', idx: 6 }
+    { name: 'Ouvriers vs Employés', idx: 6 },
+    { name: 'Types de fautes', idx: 8 },
+    { name: 'Absence maladie', idx: 10 }
   ];
   levels.forEach(lv => {
     const s = APP.exerciseScores[lv.idx];
@@ -1497,10 +2244,16 @@ function restartGame() {
   document.getElementById('activity2Complete').style.display = 'none';
   document.getElementById('activity3Container').style.display = 'block';
   document.getElementById('activity3Complete').style.display = 'none';
+  document.getElementById('activity4Container').style.display = 'block';
+  document.getElementById('activity4Complete').style.display = 'none';
+  document.getElementById('activity5Container').style.display = 'block';
+  document.getElementById('activity5Complete').style.display = 'none';
 
   initQuiz1();
   initActivity2();
   initActivity3();
+  initActivity4();
+  initActivity5();
   goToExercise(0);
 }
 
@@ -1512,14 +2265,16 @@ function init() {
   initQuiz1();
   initActivity2();
   initActivity3();
+  initActivity4();
+  initActivity5();
 
-  // Watch for screen 7
+  // Watch for screen 11
   const observer = new MutationObserver(() => {
-    if (document.getElementById('screen7').classList.contains('active')) {
+    if (document.getElementById('screen11').classList.contains('active')) {
       showFinalScreen();
     }
   });
-  observer.observe(document.getElementById('screen7'), { attributes: true, attributeFilter: ['class'] });
+  observer.observe(document.getElementById('screen11'), { attributes: true, attributeFilter: ['class'] });
 
   showEmailModal();
 }
